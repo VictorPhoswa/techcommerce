@@ -25,19 +25,26 @@ import {
   Instagram,
   Linkedin,
 } from "lucide-react"
-import 'devicon/devicon.min.css';
+import 'devicon/devicon.min.css'
+import emailjs from 'emailjs-com';
 
 function App() {
+  // Assuming you have all necessary state hooks defined here...
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    phone: "",
   })
   const [formErrors, setFormErrors] = useState({
     name: "",
     email: "",
     message: "",
+    phone: "",
   })
   const [formSubmitted, setFormSubmitted] = useState(false)
 
@@ -117,6 +124,7 @@ function App() {
       name: "",
       email: "",
       message: "",
+      phone: "",
     }
     let isValid = true
 
@@ -142,15 +150,41 @@ function App() {
     return isValid
   }
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    if (validateForm()) {
-      console.log("Form submitted:", formData)
-      setFormSubmitted(true)
-      setFormData({ name: "", email: "", message: "" })
-      setTimeout(() => setFormSubmitted(false), 5000)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+
+      if (validateForm()) {
+        // Send email using EmailJS
+        await emailjs.send(
+          'service_qkz5rud',
+          'template_cvl7qoc',
+          {
+            to_name: "Victor",
+            from_name: formData.name,
+            from_email: formData.email,
+            message: formData.message,
+            phone_number: formData.phone,
+            to_email: 'Victorphoswa@gmail.com'
+          },
+          'TDr_tiCDwB3gCED_w'
+        );
+
+        console.log("Form submitted:", formData);
+        setFormSubmitted(true);
+        setFormData({ name: "", email: "", message: "" , phone: ""});
+        setSuccess('Your support request has been sent successfully. We will get back to you soon!');
+        setTimeout(() => setFormSubmitted(false), 5000);
+      }
+    } catch (error) {
+      console.error('Error sending email:', error);
+      setError('There was an error submitting your request. Please try again.');
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -487,6 +521,27 @@ function App() {
                   {formErrors.email && <p className="mt-1 text-sm text-red-600">{formErrors.email}</p>}
                 </div>
                 <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-foreground">
+                    Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    className={`mt-1 block w-full px-4 py-3 rounded-xl border bg-white/5 backdrop-blur-sm transition-all duration-300 
+                      ${
+                        formErrors.phone
+                          ? "border-red-300 focus:border-red-500 focus:ring-red-500"
+                          : "border-gray-200 focus:border-primary focus:ring-primary hover:border-gray-300"
+                      } shadow-sm focus:ring-2 focus:ring-opacity-20`}
+                    placeholder="Enter your phone number"
+                  />
+                  {formErrors.phone && <p className="mt-1 text-sm text-red-600">{formErrors.phone}</p>}
+                </div>
+
+                <div>
                   <label htmlFor="message" className="block text-sm font-medium text-foreground">
                     Message
                   </label>
@@ -563,6 +618,9 @@ function App() {
             <div>
               <h4 className="text-lg font-semibold text-foreground mb-4">Contact</h4>
               <ul className="space-y-2">
+                <li className="flex items-center">
+                  <Mail size={16} className="mr-2" /> support@techcommerce.site
+                </li>
                 <li className="flex items-center">
                   <Mail size={16} className="mr-2" /> Victorphoswa@gmail.com
                 </li>
