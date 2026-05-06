@@ -1,0 +1,8 @@
+{
+  "affected_files": [
+    "package-lock.json",
+    "src/App.tsx"
+  ],
+  "seed_symbols": [],
+  "expanded_symbols": []
+}
