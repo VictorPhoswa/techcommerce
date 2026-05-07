@@ -1,0 +1,1 @@
+Go through this project ]give me full analysis and don't make any code changes I need to understand the project add diagrams
