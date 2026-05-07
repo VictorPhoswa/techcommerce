@@ -1,0 +1,9 @@
+{
+  "affected_files": [
+    "src/App.tsx",
+    "tsconfig.app.json",
+    "tsconfig.node.json"
+  ],
+  "seed_symbols": [],
+  "expanded_symbols": []
+}
