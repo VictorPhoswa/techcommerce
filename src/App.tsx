@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, type FormEvent } from "react"
+import { useState } from "react"
 import {
   Menu,
   X,
@@ -28,11 +28,12 @@ import {
 import 'devicon/devicon.min.css'
 import emailjs from 'emailjs-com';
 
+
 function App() {
   // Assuming you have all necessary state hooks defined here...
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [setLoading] = useState(false);
+  const [setSuccess] = useState<string | null>(null);
+  const [setError] = useState<string | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [formData, setFormData] = useState({
     name: "",

@@ -1,0 +1,12 @@
+{
+  "affected_files": [
+    "eslint.config.js",
+    "package.json",
+    "src/App.tsx",
+    "tailwind.config.js",
+    "tsconfig.app.json",
+    "tsconfig.node.json"
+  ],
+  "seed_symbols": [],
+  "expanded_symbols": []
+}
