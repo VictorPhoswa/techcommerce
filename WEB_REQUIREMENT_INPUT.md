@@ -1,0 +1,1 @@
+I want you to add a contact chat bot to the app on the home page it should a floating bot icon that can allow people chat, contact and place request

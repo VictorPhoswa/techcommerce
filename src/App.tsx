@@ -194,6 +194,28 @@ function App() {
     }
   }
 
+  // Chatbot state
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatMessages, setChatMessages] = useState<{sender: string, text: string}[]>([
+    { sender: 'bot', text: 'Hi! How can we help you today?' }
+  ]);
+  const [chatInput, setChatInput] = useState('');
+
+  const toggleChat = () => {
+    setChatOpen(!chatOpen);
+  };
+
+  const sendChatMessage = () => {
+    if (chatInput.trim()) {
+      setChatMessages([...chatMessages, { sender: 'user', text: chatInput }]);
+      // Simulate bot response
+      setTimeout(() => {
+        setChatMessages(prev => [...prev, { sender: 'bot', text: 'Thanks for your message! Our team will get back to you shortly. Meanwhile, you can also email us at info@techcommerce.com.' }]);
+      }, 1000);
+      setChatInput('');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
