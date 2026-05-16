@@ -285,6 +285,12 @@ function App() {
             >
               Start Your Project <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
+            <button
+              onClick={() => setIsMenuOpen(true)}
+              className="bg-primary text-primary-foreground px-8 py-3 rounded-full hover:bg-primary/90 transition fixed bottom-10 right-10 flex items-center gap-2 group"
+            >
+              <Chat className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
           </div>
         </div>
       </section>
