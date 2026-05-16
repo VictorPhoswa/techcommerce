@@ -1,0 +1,26 @@
+{
+  "mode": "agent",
+  "greenfield_mode": false,
+  "primary_stack": "node",
+  "detected_stacks": [
+    "node"
+  ],
+  "write_scope": [
+    "tailwind.config.js",
+    "WEB_REQUIREMENT_INPUT.md",
+    "eslint.config.js",
+    "src/App.tsx",
+    "vite.config.ts",
+    "package-lock.json",
+    "tsconfig.app.json",
+    "package.json",
+    ".bolt/config.json",
+    "src/main.tsx",
+    "tsconfig.node.json",
+    "postcss.config.js",
+    ".omni/vector_index.json"
+  ],
+  "build_queue": [],
+  "retry_count": 0,
+  "completed": false
+}
