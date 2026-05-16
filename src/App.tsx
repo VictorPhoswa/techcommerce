@@ -1,7 +1,8 @@
 "use client"
 
 import type React from "react"
-import { useState, type FormEvent } from "react"
+import { useState, type FormEvent } from "react";
+import { Chat } from "lucide-react";
 import {
   Menu,
   X,
@@ -29,6 +30,13 @@ import 'devicon/devicon.min.css'
 import emailjs from 'emailjs-com';
 
 function App() {
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
+  const toggleChat = () => {
+    setIsChatOpen(!isChatOpen);
+  };
+
+  return (
   // Assuming you have all necessary state hooks defined here...
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -264,6 +272,41 @@ function App() {
           </div>
         )}
       </nav>
+
+  {isChatOpen && (
+    <div className="fixed bottom-5 right-5 z-50 p-4 bg-white rounded-lg shadow-lg">
+      <button onClick={toggleChat} className="absolute top-2 left-2 p-2 bg-gray-200 rounded-full">
+        <X size={16} />
+      </button>
+      <div className="flex flex-col gap-2 p-4">
+        <textarea placeholder="Type your message..." className="h-32 w-full border border-gray-200 rounded-md px-2 py-2 focus:outline-none focus:border-primary" />
+        <button className="mt-2 bg-primary text-white rounded-md px-4 py-2 hover:bg-primary/90" disabled={loading}>
+          Send
+        </button>
+      </div>
+    </div>
+  )}
+
+// Add floating bot icon
+<button onClick={toggleChat} className="fixed bottom-10 right-10 p-3 bg-blue-500 rounded-full shadow-lg text-white">
+  <Rocket size={24} />
+</button>
+
+)
+<button onClick={toggleChat} className="fixed bottom-10 right-10 p-3 bg-blue-500 rounded-full shadow-lg text-white">
+  <Rocket size={24} />
+</button>
+
+)
+    <div className="fixed bottom-5 right-5 z-50 p-4 bg-white rounded-lg shadow-lg">
+      <button onClick={toggleChat} className="absolute top-2 left-2 p-2 bg-gray-200 rounded-full">\n        <X size={16} />
+      </button>
+      <div className="flex flex-col gap-2 p-4">
+        <textarea placeholder="Type your message..." className="bg-gray-100 rounded p-2 h-24 resize-none" />
+        <button className="bg-blue-500 text-white rounded px-4 py-2">Send</button>
+      </div>
+    </div>
+  )}
 
       {/* Hero Section */}
       <section id="home" className="pt-40 pb-20 bg-gradient-to-b from-background to-muted">
