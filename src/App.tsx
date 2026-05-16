@@ -27,6 +27,7 @@ import {
 } from "lucide-react"
 import 'devicon/devicon.min.css'
 import emailjs from 'emailjs-com';
+import ChatBot from './components/ChatBot';
 
 function App() {
   // Assuming you have all necessary state hooks defined here...
@@ -641,6 +642,7 @@ function App() {
           </div>
         </div>
       </footer>
+      <ChatBot />
     </div>
   )
 }
