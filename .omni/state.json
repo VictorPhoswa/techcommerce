@@ -1,0 +1,17 @@
+{
+  "mode": "agent",
+  "greenfield_mode": false,
+  "primary_stack": "node",
+  "detected_stacks": [
+    "node"
+  ],
+  "write_scope": [
+    "tailwind.config.js",
+    "eslint.config.js",
+    "src/App.tsx",
+    "vite.config.ts"
+  ],
+  "build_queue": [],
+  "retry_count": 0,
+  "completed": true
+}
