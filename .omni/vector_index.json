@@ -1,0 +1,27 @@
+{
+  "backend": "hash-fallback",
+  "chunk_count": 12,
+  "chunk_ids": [
+    "eslint.config.js:1:28:block1",
+    "postcss.config.js:1:6:block1",
+    "src/App.tsx:143:262:App",
+    "src/App.tsx:255:374:App",
+    "src/App.tsx:31:150:App",
+    "src/App.tsx:367:486:App",
+    "src/App.tsx:479:598:App",
+    "src/App.tsx:591:646:App",
+    "src/main.tsx:1:10:block1",
+    "src/vite-env.d.ts:1:1:block1",
+    "tailwind.config.js:1:57:block1",
+    "vite.config.ts:1:10:block1"
+  ],
+  "indexed_paths": [
+    "eslint.config.js",
+    "postcss.config.js",
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/vite-env.d.ts",
+    "tailwind.config.js",
+    "vite.config.ts"
+  ]
+}

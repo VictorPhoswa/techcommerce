@@ -205,7 +205,7 @@ function App() {
                 className="text-2xl font-bold text-primary cursor-pointer relative group"
                 onClick={() => scrollToSection("home")}
               >
-                Techcommerce
+                VictorHub
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
               </span>
             </div>
@@ -447,7 +447,7 @@ function App() {
                 </svg>
               </div>
               <p className="text-lg text-card-foreground mb-6">
-                We recommend Techcommerce as a service provider because they are professional, experienced, provide
+                We recommend VictorHub as a service provider because they are professional, experienced, provide
                 quality solutions, and most importantly, offer excellent post-implementation support.
               </p>
               <div className="flex items-center gap-4">
@@ -578,7 +578,7 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold text-foreground mb-4">Techcommerce</h3>
+              <h3 className="text-xl font-bold text-foreground mb-4">VictorHub</h3>
               <p className="text-sm">Transforming businesses through technology and innovation.</p>
               <div className="flex space-x-4 mt-4">
                 <a href="#" className="text-muted-foreground hover:text-primary">
@@ -637,7 +637,7 @@ function App() {
             </div>
           </div>
           <div className="border-t border-border mt-12 pt-8 text-center">
-            <p>&copy; {new Date().getFullYear()} Techcommerce. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} VictorHub. All rights reserved.</p>
           </div>
         </div>
       </footer>
