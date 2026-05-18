@@ -1,0 +1,3084 @@
+{
+  "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+  "mode": "agent",
+  "lifecycle_state": "GENERATION",
+  "execution_plan": {
+    "app_type": "fullstack_app",
+    "complexity": "simple",
+    "repo_topology": "single-repo",
+    "feature_count": 0,
+    "execution_stages": 3
+  },
+  "execution_contract": {
+    "runtime_authoritative": true,
+    "repair_permission_model": "runtime_bounded",
+    "stage_completion_mode": "hard_gated",
+    "execution_graph_authoritative": true,
+    "terminal_enforcement": true,
+    "transactional_mutation_mode": true,
+    "bootstrap_recovery_enabled": true,
+    "synchronized_context_required": true,
+    "no_stale_patch_execution": true,
+    "mutation_invalidates_context": true,
+    "scaffold_complete": true,
+    "planning_complete": true,
+    "planning_frozen": true,
+    "architecture_locked": true,
+    "dependency_plan_locked": true,
+    "repo_topology_locked": true,
+    "feature_graph_locked": true,
+    "execution_graph_locked": true,
+    "mutation_boundaries": {
+      "allow_manifest_mutation_until_build_success": true,
+      "allow_stack_switching": false,
+      "allow_topology_mutation": false
+    },
+    "repair_boundaries": {
+      "allow_dependency_repair": true,
+      "allow_architecture_replanning": false
+    },
+    "completion_criteria": {
+      "planning_frozen": true,
+      "build_check_passed": true,
+      "required_features_present": []
+    },
+    "orchestration_profile_id": "fc46129cc981a072",
+    "execution_mode": "lightweight_mutation",
+    "orchestration_profile_frozen": true,
+    "runtime_complete": true,
+    "completion_evaluation": {
+      "branch_active": true,
+      "graph_evidence_complete": true,
+      "graph_missing": [],
+      "build_evidence_valid": true,
+      "require_build": false,
+      "patches_or_docs_only": true,
+      "implementation_invariant_ok": true,
+      "implementation_invariant_detail": "implement_features not completed",
+      "validation_stages_satisfied": true,
+      "completion_rules": {
+        "require_build": false,
+        "require_typecheck": false,
+        "require_runtime_operability": false,
+        "require_mutations": true,
+        "require_patch_evidence": true,
+        "require_patch_mutation": true,
+        "require_reference_validation": true,
+        "require_test_validation": false,
+        "require_analysis_receipt": false,
+        "require_docs_receipt": false,
+        "require_diagnostics_receipt": false,
+        "require_feature_coverage": false
+      },
+      "runtime_complete": true
+    },
+    "execution_converged": true,
+    "run_finalized": true,
+    "finalize_reason": "lightweight mutation finalized (lightweight mutation finalized)"
+  },
+  "architecture_spec": {
+    "app_type": "fullstack_app",
+    "architecture_style": "modular_monolith",
+    "frontend": {
+      "required": false,
+      "framework": "none"
+    },
+    "backend": {
+      "required": false,
+      "framework": "none",
+      "database": "none",
+      "orm": "none"
+    },
+    "auth": {
+      "required": false,
+      "provider": "none"
+    },
+    "api_architecture": {
+      "style": "rest"
+    },
+    "persistence": {
+      "primary_store": "sqlite"
+    },
+    "deployment": {
+      "runtime": "host",
+      "topology_type": "single-repo"
+    },
+    "runtime_requirements": {
+      "realtime": false,
+      "background_jobs": false,
+      "ai_inference": false
+    },
+    "scalability_profile": {
+      "tier": "moderate",
+      "shape": "monolith"
+    }
+  },
+  "repo_topology_plan": {
+    "type": "single-repo",
+    "directory_graph": [],
+    "package_graph": [
+      {
+        "package": ".",
+        "depends_on": []
+      }
+    ],
+    "service_graph": [
+      {
+        "service": "app",
+        "communicates_with": [
+          "database"
+        ]
+      }
+    ],
+    "api_contract_strategy": "in_repo_contracts"
+  },
+  "feature_plan": {
+    "features": [],
+    "feature_graph": [],
+    "required_feature_ids": [],
+    "execution_sequence": []
+  },
+  "dependency_plan": {
+    "package_manager": "npm",
+    "version_strategy": "stable_latest_minor",
+    "runtime": [],
+    "dev": [
+      "eslint",
+      "typescript"
+    ],
+    "types": [],
+    "install_plan": [
+      {
+        "step": 1,
+        "command": "npm install <runtime-deps>"
+      },
+      {
+        "step": 2,
+        "command": "npm install -D <dev-deps>"
+      }
+    ]
+  },
+  "execution_graph_plan": {
+    "strategy": "capability_driven",
+    "topology_preset": "rename_refactor",
+    "request_intent": "branding_refactor",
+    "complexity_mode": "simple",
+    "feature_order": [],
+    "stages": [
+      {
+        "id": "scaffold_workspace",
+        "depends_on": [],
+        "node_type": "EXECUTION_NODE",
+        "instant_completion_allowed": true
+      },
+      {
+        "id": "mutation_execution",
+        "depends_on": [
+          "scaffold_workspace"
+        ],
+        "node_type": "EXECUTION_NODE"
+      },
+      {
+        "id": "reference_validation",
+        "depends_on": [
+          "mutation_execution"
+        ],
+        "node_type": "VALIDATION_NODE"
+      }
+    ],
+    "minimized": true
+  },
+  "complexity_analysis": {
+    "level": "simple",
+    "score": 1,
+    "shape": "monolith"
+  },
+  "planning_complete": true,
+  "planning_telemetry": [
+    {
+      "decision": "app_type_inference",
+      "payload": {
+        "app_type": "fullstack_app"
+      },
+      "at": "2026-05-18T18:13:06.144341+00:00"
+    },
+    {
+      "decision": "complexity_analysis",
+      "payload": {
+        "level": "simple",
+        "score": 1,
+        "shape": "monolith"
+      },
+      "at": "2026-05-18T18:13:06.144345+00:00"
+    },
+    {
+      "decision": "topology_plan",
+      "payload": {
+        "type": "single-repo",
+        "directory_graph": [],
+        "package_graph": [
+          {
+            "package": ".",
+            "depends_on": []
+          }
+        ],
+        "service_graph": [
+          {
+            "service": "app",
+            "communicates_with": [
+              "database"
+            ]
+          }
+        ],
+        "api_contract_strategy": "in_repo_contracts"
+      },
+      "at": "2026-05-18T18:13:06.144348+00:00"
+    },
+    {
+      "decision": "dependency_plan",
+      "payload": {
+        "groups": [
+          "package_manager",
+          "version_strategy",
+          "runtime",
+          "dev",
+          "types",
+          "install_plan"
+        ]
+      },
+      "at": "2026-05-18T18:13:06.144355+00:00"
+    },
+    {
+      "decision": "execution_graph",
+      "payload": {
+        "stage_count": 3
+      },
+      "at": "2026-05-18T18:13:06.144359+00:00"
+    },
+    {
+      "decision": "planning_freeze",
+      "payload": {
+        "planning_frozen": true
+      },
+      "at": "2026-05-18T18:13:06.144363+00:00"
+    }
+  ],
+  "stage_locks": {
+    "scaffold_locked": true,
+    "planning_locked": true
+  },
+  "build_state": {
+    "npm_install_completed": false,
+    "lockfile_generated": false,
+    "build_passed": false,
+    "last_build_failure": "",
+    "failed_commands": [],
+    "repaired_failures": [],
+    "unresolved_failures": [],
+    "mutation_version": 3,
+    "executed_commands": [],
+    "failed_command_signatures": []
+  },
+  "runtime_state": {
+    "scaffold_complete": true,
+    "workspace_realized": true,
+    "topology_valid": true,
+    "dependencies_installed": false,
+    "npm_install_completed": false,
+    "lockfile_generated": false,
+    "lockfile_valid": false,
+    "dependency_graph_realized": false,
+    "manifests_valid": true,
+    "topology_revision": 10,
+    "topology_hash": "e30e7ccee24c60ee1451b25a6683f6a1",
+    "repo_snapshot_revision": 11,
+    "topology_realization_receipt": {
+      "repo_snapshot_id": "8e0c8cb43a17d8c3313c969244d01ddb",
+      "repo_snapshot_revision": 11,
+      "discovered_dirs": [
+        "src"
+      ],
+      "discovered_manifests": [
+        "package.json"
+      ],
+      "discovered_source_roots": [
+        "src"
+      ],
+      "detected_stack": "node",
+      "package_manager": "npm",
+      "package_manager_compatible": true,
+      "lockfiles": [
+        "package-lock.json"
+      ],
+      "expected_dirs": [
+        "src"
+      ],
+      "expected_manifests": [
+        "package.json"
+      ],
+      "missing_dirs": [],
+      "missing_manifests": [],
+      "workspace_realized": true,
+      "topology_valid": true,
+      "manifests_valid": true,
+      "topology_revision": 10,
+      "scan_mode": "planned",
+      "generated_at": "2026-05-18T18:14:09.604193+00:00",
+      "source": "react_executor.rename_sweep",
+      "topology_hash": "e30e7ccee24c60ee1451b25a6683f6a1"
+    },
+    "topology_receipt_status": {
+      "active": true,
+      "invalidated": false,
+      "invalidated_at": "",
+      "invalidated_reason": ""
+    },
+    "typecheck_passed": false,
+    "build_passed": true,
+    "tests_passed": false,
+    "runtime_ready": true,
+    "forbidden_commands": {},
+    "blocked_execution_patterns": [],
+    "forbidden_command_families": {},
+    "blocked_command_families": [],
+    "branch_status": "ACTIVE",
+    "orchestration_mode": "VALIDATION",
+    "transition_audit_log": [
+      {
+        "node": "scaffold_workspace",
+        "from": "PENDING",
+        "to": "PENDING",
+        "initiator": "runtime.mark_execution_node",
+        "legal": true,
+        "mode": "DISCOVERY",
+        "reason": "agent discovery queued",
+        "recovered": false,
+        "at": "2026-05-18T18:12:58.181455+00:00"
+      },
+      {
+        "node": "scaffold_workspace",
+        "from": "PENDING",
+        "to": "READY",
+        "initiator": "runtime.mark_execution_node",
+        "legal": true,
+        "mode": "DISCOVERY",
+        "reason": "dependency_satisfied_activation",
+        "recovered": false,
+        "at": "2026-05-18T18:12:58.184426+00:00"
+      },
+      {
+        "node": "scaffold_workspace",
+        "from": "READY",
+        "to": "RUNNING",
+        "initiator": "runtime.mark_execution_node",
+        "legal": true,
+        "mode": "DISCOVERY",
+        "reason": "runtime_dispatch_activation",
+        "recovered": false,
+        "at": "2026-05-18T18:12:58.184463+00:00"
+      },
+      {
+        "node": "scaffold_workspace",
+        "from": "RUNNING",
+        "to": "COMPLETED",
+        "initiator": "runtime.mark_execution_node",
+        "legal": true,
+        "mode": "DISCOVERY",
+        "reason": "existing repo topology verified on disk",
+        "recovered": false,
+        "at": "2026-05-18T18:12:58.184527+00:00"
+      },
+      {
+        "node": "mutation_execution",
+        "from": "PENDING",
+        "to": "READY",
+        "initiator": "agent.executor",
+        "legal": true,
+        "mode": "EXECUTION",
+        "reason": "dependency_satisfied_activation",
+        "recovered": false,
+        "at": "2026-05-18T18:13:06.150085+00:00"
+      },
+      {
+        "node": "mutation_execution",
+        "from": "READY",
+        "to": "RUNNING",
+        "initiator": "agent.executor",
+        "legal": true,
+        "mode": "EXECUTION",
+        "reason": "runtime_dispatch_activation",
+        "recovered": false,
+        "at": "2026-05-18T18:13:06.151495+00:00"
+      },
+      {
+        "node": "mutation_execution",
+        "from": "RUNNING",
+        "to": "COMPLETED",
+        "initiator": "agent.executor",
+        "legal": true,
+        "mode": "VALIDATION",
+        "reason": "lightweight_mutation_complete",
+        "recovered": false,
+        "at": "2026-05-18T18:14:09.615160+00:00"
+      },
+      {
+        "node": "reference_validation",
+        "from": "PENDING",
+        "to": "READY",
+        "initiator": "agent.executor",
+        "legal": true,
+        "mode": "VALIDATION",
+        "reason": "dependency_satisfied_activation",
+        "recovered": false,
+        "at": "2026-05-18T18:14:09.623456+00:00"
+      },
+      {
+        "node": "reference_validation",
+        "from": "READY",
+        "to": "RUNNING",
+        "initiator": "agent.executor",
+        "legal": true,
+        "mode": "VALIDATION",
+        "reason": "runtime_dispatch_activation",
+        "recovered": false,
+        "at": "2026-05-18T18:14:09.623514+00:00"
+      },
+      {
+        "node": "reference_validation",
+        "from": "RUNNING",
+        "to": "COMPLETED",
+        "initiator": "agent.executor",
+        "legal": true,
+        "mode": "VALIDATION",
+        "reason": "reference_validation_passed:replaced:Techcommerce->VictorHub",
+        "recovered": false,
+        "at": "2026-05-18T18:14:09.623573+00:00"
+      }
+    ],
+    "allowed_tool_capabilities": {
+      "allowed_tools": [
+        "apply_structural_patch",
+        "execute_in_sandbox",
+        "get_directory_graph",
+        "get_repo_topology",
+        "get_symbol_outline",
+        "list_repo_files",
+        "list_source_modules",
+        "read_file",
+        "read_repo_manifest",
+        "run_build_check",
+        "scaffold_project",
+        "search_codebase"
+      ],
+      "safe_discovery_tools": [
+        "get_directory_graph",
+        "get_repo_topology",
+        "get_symbol_outline",
+        "list_repo_files",
+        "list_source_modules",
+        "read_file",
+        "read_repo_manifest",
+        "search_codebase"
+      ],
+      "forbidden_shell_discovery_commands": [
+        "cat",
+        "cd",
+        "find",
+        "grep",
+        "ls",
+        "pwd",
+        "tree"
+      ],
+      "allowed_sandbox_prefixes": [
+        "./gradlew",
+        "cargo",
+        "dart",
+        "flutter",
+        "go",
+        "gradle",
+        "mvn",
+        "node",
+        "npm",
+        "npx",
+        "pytest",
+        "python",
+        "python3"
+      ],
+      "sandbox_policy": "no_raw_repo_traversal"
+    },
+    "evidence_store": {
+      "node_evidence": {
+        "scaffold_workspace": {
+          "receipt_id": "d4c92e1d995b59a32b4bec67"
+        },
+        "implement_features": {
+          "artifacts": [
+            "src/App.tsx",
+            "index.html",
+            "src/main.tsx",
+            "WEB_REQUIREMENT_INPUT.md"
+          ],
+          "commands": [],
+          "meta": {
+            "patch_mutations": [
+              {
+                "path": "src/App.tsx",
+                "mutation_revision": 1,
+                "patch_generation_id": 1,
+                "hash_before": "767820baa195dbef",
+                "hash_after": "67a3b6d21f6b8ebd",
+                "synchronized_context": true,
+                "at": "2026-05-18T18:13:20.469271+00:00",
+                "initiator": "agent.tool_registry.apply_structural_patch"
+              },
+              {
+                "path": "index.html",
+                "mutation_revision": 2,
+                "patch_generation_id": 2,
+                "hash_before": "e793304c8d114c01",
+                "hash_after": "bf2d87d29e07d421",
+                "synchronized_context": true,
+                "at": "2026-05-18T18:13:29.637258+00:00",
+                "initiator": "agent.tool_registry.apply_structural_patch"
+              },
+              {
+                "path": "src/main.tsx",
+                "mutation_revision": 3,
+                "patch_generation_id": 3,
+                "hash_before": "832842269af94b05",
+                "hash_after": "832842269af94b05",
+                "synchronized_context": true,
+                "at": "2026-05-18T18:14:00.148267+00:00",
+                "initiator": "agent.tool_registry.apply_structural_patch"
+              },
+              {
+                "path": "WEB_REQUIREMENT_INPUT.md",
+                "mutation_revision": 4,
+                "patch_generation_id": 4,
+                "hash_before": "3c1453f5df95192a",
+                "hash_after": "2b0b3f1879d6b375",
+                "synchronized_context": true,
+                "at": "2026-05-18T18:14:09.602794+00:00",
+                "initiator": "react_executor.rename_sweep"
+              },
+              {
+                "path": "src/App.tsx",
+                "mutation_revision": 4,
+                "patch_generation_id": 4,
+                "hash_before": "b1d590c60855378d",
+                "hash_after": "67a3b6d21f6b8ebd",
+                "synchronized_context": true,
+                "at": "2026-05-18T18:14:09.602996+00:00",
+                "initiator": "react_executor.rename_sweep"
+              }
+            ]
+          }
+        },
+        "mutation_execution": {
+          "artifacts": [
+            "WEB_REQUIREMENT_INPUT.md",
+            "src/App.tsx",
+            "index.html",
+            "src/main.tsx"
+          ],
+          "commands": [],
+          "meta": {
+            "mutation_revision": 4
+          },
+          "execution_receipt": {
+            "receipt_id": "8d272cac90f332f3906e294b",
+            "node_id": "implement_features",
+            "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+            "initiator": "agent.executor.lightweight",
+            "at": "2026-05-18T18:14:09.614088+00:00",
+            "artifacts": [
+              "WEB_REQUIREMENT_INPUT.md",
+              "index.html",
+              "src/App.tsx",
+              "src/main.tsx"
+            ],
+            "artifact_hashes": {
+              "src/App.tsx": "67a3b6d21f6b8ebd",
+              "index.html": "bf2d87d29e07d421",
+              "src/main.tsx": "832842269af94b05",
+              "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375"
+            },
+            "runtime_checks": [
+              {
+                "check": "feature_coverage",
+                "ok": true,
+                "detail": "waived_by_orchestration_profile"
+              },
+              {
+                "check": "feature_dependency_graph",
+                "ok": true,
+                "detail": "waived for mutation phase"
+              },
+              {
+                "check": "synchronized_context",
+                "ok": true,
+                "detail": "sync=True"
+              },
+              {
+                "check": "artifacts_on_disk",
+                "ok": true,
+                "detail": "ok"
+              },
+              {
+                "check": "mutation_evidence",
+                "ok": true,
+                "detail": "mutation_revision=4"
+              }
+            ],
+            "validation_outputs": [
+              {
+                "required_features": [],
+                "feature_artifacts": {},
+                "phase": "mutation",
+                "feature_coverage_evidence": [],
+                "blocking_features": [],
+                "coverage_summary": {
+                  "ok": true,
+                  "implemented": [],
+                  "partial": [],
+                  "inferred": [],
+                  "missing": []
+                }
+              }
+            ],
+            "dependency_proofs": [
+              {
+                "check": "dependencies_installed",
+                "ok": false,
+                "detail": ""
+              }
+            ],
+            "mutation_revision": 4,
+            "checks_passed": true,
+            "rejection_reasons": [],
+            "receipt_kind": "execution",
+            "meta": {
+              "collector": "implementation",
+              "phase": "mutation"
+            },
+            "executable_checks": [],
+            "runtime_boot_checks": [],
+            "import_resolution_checks": [],
+            "prisma_generation_checks": [],
+            "route_registration_checks": [],
+            "dependency_resolution_graph": [],
+            "operability_proof": "incomplete",
+            "runtime_operability_score": 0.0
+          },
+          "receipt_id": "6cc67646d10931ada3679d45"
+        },
+        "reference_validation": {
+          "receipt_id": "b34edfc447371f6a70e50620"
+        }
+      },
+      "execution_receipts": [
+        {
+          "receipt_id": "d4c92e1d995b59a32b4bec67",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "node_id": "scaffold_workspace",
+          "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "runtime.mark_execution_node",
+          "evidence_summary": [
+            {
+              "check": "check",
+              "ok": true,
+              "detail": "runtime_state.workspace_realized=True"
+            },
+            {
+              "check": "check",
+              "ok": true,
+              "detail": "runtime_state.topology_valid=True"
+            }
+          ],
+          "artifact_hashes": {},
+          "at": "2026-05-18T18:12:58.184500+00:00"
+        },
+        {
+          "receipt_id": "8d272cac90f332f3906e294b",
+          "node_id": "implement_features",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "agent.executor.lightweight",
+          "at": "2026-05-18T18:14:09.614088+00:00",
+          "artifacts": [
+            "WEB_REQUIREMENT_INPUT.md",
+            "index.html",
+            "src/App.tsx",
+            "src/main.tsx"
+          ],
+          "artifact_hashes": {
+            "src/App.tsx": "67a3b6d21f6b8ebd",
+            "index.html": "bf2d87d29e07d421",
+            "src/main.tsx": "832842269af94b05",
+            "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375"
+          },
+          "runtime_checks": [
+            {
+              "check": "feature_coverage",
+              "ok": true,
+              "detail": "waived_by_orchestration_profile"
+            },
+            {
+              "check": "feature_dependency_graph",
+              "ok": true,
+              "detail": "waived for mutation phase"
+            },
+            {
+              "check": "synchronized_context",
+              "ok": true,
+              "detail": "sync=True"
+            },
+            {
+              "check": "artifacts_on_disk",
+              "ok": true,
+              "detail": "ok"
+            },
+            {
+              "check": "mutation_evidence",
+              "ok": true,
+              "detail": "mutation_revision=4"
+            }
+          ],
+          "validation_outputs": [
+            {
+              "required_features": [],
+              "feature_artifacts": {},
+              "phase": "mutation",
+              "feature_coverage_evidence": [],
+              "blocking_features": [],
+              "coverage_summary": {
+                "ok": true,
+                "implemented": [],
+                "partial": [],
+                "inferred": [],
+                "missing": []
+              }
+            }
+          ],
+          "dependency_proofs": [
+            {
+              "check": "dependencies_installed",
+              "ok": false,
+              "detail": ""
+            }
+          ],
+          "mutation_revision": 4,
+          "checks_passed": true,
+          "rejection_reasons": [],
+          "receipt_kind": "execution",
+          "meta": {
+            "collector": "implementation",
+            "phase": "mutation"
+          },
+          "executable_checks": [],
+          "runtime_boot_checks": [],
+          "import_resolution_checks": [],
+          "prisma_generation_checks": [],
+          "route_registration_checks": [],
+          "dependency_resolution_graph": [],
+          "operability_proof": "incomplete",
+          "runtime_operability_score": 0.0
+        },
+        {
+          "receipt_id": "3adc3469b4c25da23901c5ac",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "node_id": "mutation_execution",
+          "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "agent.executor.lightweight",
+          "evidence_summary": [
+            {
+              "check": "feature_coverage",
+              "ok": true,
+              "detail": "waived_by_orchestration_profile"
+            },
+            {
+              "check": "feature_dependency_graph",
+              "ok": true,
+              "detail": "waived for mutation phase"
+            },
+            {
+              "check": "synchronized_context",
+              "ok": true,
+              "detail": "sync=True"
+            },
+            {
+              "check": "artifacts_on_disk",
+              "ok": true,
+              "detail": "ok"
+            },
+            {
+              "check": "mutation_evidence",
+              "ok": true,
+              "detail": "mutation_revision=4"
+            },
+            {
+              "required_features": [],
+              "feature_artifacts": {},
+              "phase": "mutation",
+              "feature_coverage_evidence": [],
+              "blocking_features": [],
+              "coverage_summary": {
+                "ok": true,
+                "implemented": [],
+                "partial": [],
+                "inferred": [],
+                "missing": []
+              }
+            },
+            {
+              "check": "dependencies_installed",
+              "ok": false,
+              "detail": ""
+            }
+          ],
+          "artifact_hashes": {
+            "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375",
+            "src/App.tsx": "67a3b6d21f6b8ebd",
+            "index.html": "bf2d87d29e07d421",
+            "src/main.tsx": "832842269af94b05"
+          },
+          "at": "2026-05-18T18:14:09.614810+00:00"
+        },
+        {
+          "receipt_id": "6cc67646d10931ada3679d45",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "node_id": "mutation_execution",
+          "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "agent.executor",
+          "evidence_summary": [
+            {
+              "check": "waiver",
+              "ok": true,
+              "detail": "lightweight_profile"
+            }
+          ],
+          "artifact_hashes": {
+            "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375",
+            "src/App.tsx": "67a3b6d21f6b8ebd",
+            "index.html": "bf2d87d29e07d421",
+            "src/main.tsx": "832842269af94b05"
+          },
+          "at": "2026-05-18T18:14:09.615121+00:00"
+        },
+        {
+          "receipt_id": "b34edfc447371f6a70e50620",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "node_id": "reference_validation",
+          "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "agent.executor",
+          "evidence_summary": [
+            {
+              "check": "waiver",
+              "ok": true,
+              "detail": "reference_validation_passed:replaced:Techcommerce->VictorHub"
+            }
+          ],
+          "artifact_hashes": {},
+          "at": "2026-05-18T18:14:09.623552+00:00"
+        }
+      ],
+      "integrity_events": [
+        {
+          "event": "runtime_state_reconciled",
+          "payload": {
+            "mismatches": [],
+            "initiator": "runtime.mark_execution_node"
+          },
+          "at": "2026-05-18T18:12:58.182734+00:00"
+        },
+        {
+          "event": "evidence_completion_committed",
+          "payload": {
+            "node": "scaffold_workspace",
+            "receipt_id": "d4c92e1d995b59a32b4bec67"
+          },
+          "at": "2026-05-18T18:12:58.184539+00:00"
+        },
+        {
+          "event": "evidence_completion_committed",
+          "payload": {
+            "node": "mutation_execution",
+            "receipt_id": "6cc67646d10931ada3679d45"
+          },
+          "at": "2026-05-18T18:14:09.615176+00:00"
+        },
+        {
+          "event": "evidence_completion_committed",
+          "payload": {
+            "node": "reference_validation",
+            "receipt_id": "b34edfc447371f6a70e50620"
+          },
+          "at": "2026-05-18T18:14:09.623586+00:00"
+        }
+      ],
+      "mutation_evidence": {
+        "implement_features": [
+          {
+            "path": "src/App.tsx",
+            "mutation_revision": 1,
+            "patch_generation_id": 1,
+            "hash_before": "767820baa195dbef",
+            "hash_after": "67a3b6d21f6b8ebd",
+            "synchronized_context": true,
+            "at": "2026-05-18T18:13:20.469271+00:00",
+            "evidence_kind": "mutation",
+            "initiator": "agent.tool_registry.apply_structural_patch"
+          },
+          {
+            "path": "index.html",
+            "mutation_revision": 2,
+            "patch_generation_id": 2,
+            "hash_before": "e793304c8d114c01",
+            "hash_after": "bf2d87d29e07d421",
+            "synchronized_context": true,
+            "at": "2026-05-18T18:13:29.637258+00:00",
+            "evidence_kind": "mutation",
+            "initiator": "agent.tool_registry.apply_structural_patch"
+          },
+          {
+            "path": "src/main.tsx",
+            "mutation_revision": 3,
+            "patch_generation_id": 3,
+            "hash_before": "832842269af94b05",
+            "hash_after": "832842269af94b05",
+            "synchronized_context": true,
+            "at": "2026-05-18T18:14:00.148267+00:00",
+            "evidence_kind": "mutation",
+            "initiator": "agent.tool_registry.apply_structural_patch"
+          },
+          {
+            "path": "WEB_REQUIREMENT_INPUT.md",
+            "mutation_revision": 4,
+            "patch_generation_id": 4,
+            "hash_before": "3c1453f5df95192a",
+            "hash_after": "2b0b3f1879d6b375",
+            "synchronized_context": true,
+            "at": "2026-05-18T18:14:09.602794+00:00",
+            "evidence_kind": "mutation",
+            "initiator": "react_executor.rename_sweep"
+          },
+          {
+            "path": "src/App.tsx",
+            "mutation_revision": 4,
+            "patch_generation_id": 4,
+            "hash_before": "b1d590c60855378d",
+            "hash_after": "67a3b6d21f6b8ebd",
+            "synchronized_context": true,
+            "at": "2026-05-18T18:14:09.602996+00:00",
+            "evidence_kind": "mutation",
+            "initiator": "react_executor.rename_sweep"
+          }
+        ],
+        "mutation_execution": [
+          {
+            "path": "WEB_REQUIREMENT_INPUT.md",
+            "mutation_revision": 4,
+            "patch_generation_id": 4,
+            "hash_before": "3c1453f5df95192a",
+            "hash_after": "2b0b3f1879d6b375",
+            "synchronized_context": false,
+            "kind": "deterministic_rename",
+            "evidence_kind": "mutation",
+            "initiator": "react_executor.rename_sweep"
+          },
+          {
+            "path": "src/App.tsx",
+            "mutation_revision": 4,
+            "patch_generation_id": 4,
+            "hash_before": "b1d590c60855378d",
+            "hash_after": "67a3b6d21f6b8ebd",
+            "synchronized_context": false,
+            "kind": "deterministic_rename",
+            "evidence_kind": "mutation",
+            "initiator": "react_executor.rename_sweep"
+          }
+        ]
+      },
+      "feature_coverage_report": [],
+      "feature_coverage_ok": true,
+      "execution_receipts_by_node": {
+        "mutation_execution": {
+          "receipt_id": "8d272cac90f332f3906e294b",
+          "node_id": "implement_features",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "agent.executor.lightweight",
+          "at": "2026-05-18T18:14:09.614088+00:00",
+          "artifacts": [
+            "WEB_REQUIREMENT_INPUT.md",
+            "index.html",
+            "src/App.tsx",
+            "src/main.tsx"
+          ],
+          "artifact_hashes": {
+            "src/App.tsx": "67a3b6d21f6b8ebd",
+            "index.html": "bf2d87d29e07d421",
+            "src/main.tsx": "832842269af94b05",
+            "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375"
+          },
+          "runtime_checks": [
+            {
+              "check": "feature_coverage",
+              "ok": true,
+              "detail": "waived_by_orchestration_profile"
+            },
+            {
+              "check": "feature_dependency_graph",
+              "ok": true,
+              "detail": "waived for mutation phase"
+            },
+            {
+              "check": "synchronized_context",
+              "ok": true,
+              "detail": "sync=True"
+            },
+            {
+              "check": "artifacts_on_disk",
+              "ok": true,
+              "detail": "ok"
+            },
+            {
+              "check": "mutation_evidence",
+              "ok": true,
+              "detail": "mutation_revision=4"
+            }
+          ],
+          "validation_outputs": [
+            {
+              "required_features": [],
+              "feature_artifacts": {},
+              "phase": "mutation",
+              "feature_coverage_evidence": [],
+              "blocking_features": [],
+              "coverage_summary": {
+                "ok": true,
+                "implemented": [],
+                "partial": [],
+                "inferred": [],
+                "missing": []
+              }
+            }
+          ],
+          "dependency_proofs": [
+            {
+              "check": "dependencies_installed",
+              "ok": false,
+              "detail": ""
+            }
+          ],
+          "mutation_revision": 4,
+          "checks_passed": true,
+          "rejection_reasons": [],
+          "receipt_kind": "execution",
+          "meta": {
+            "collector": "implementation",
+            "phase": "mutation"
+          },
+          "executable_checks": [],
+          "runtime_boot_checks": [],
+          "import_resolution_checks": [],
+          "prisma_generation_checks": [],
+          "route_registration_checks": [],
+          "dependency_resolution_graph": [],
+          "operability_proof": "incomplete",
+          "runtime_operability_score": 0.0
+        }
+      }
+    },
+    "runtime_failures": [
+      {
+        "type": "dependency_sync_failure",
+        "reason": "dependency_gate_failure",
+        "detail": "Node `reference_validation` READY blocked; unmet dependencies: mutation_execution",
+        "at": "2026-05-18T18:13:06.151044+00:00"
+      },
+      {
+        "type": "dependency_sync_failure",
+        "reason": "dependency_gate_failure",
+        "detail": "Node `reference_validation` READY blocked; unmet dependencies: mutation_execution",
+        "at": "2026-05-18T18:13:06.151249+00:00"
+      },
+      {
+        "type": "dependency_sync_failure",
+        "reason": "dependency_gate_failure",
+        "detail": "Node `reference_validation` READY blocked; unmet dependencies: mutation_execution",
+        "at": "2026-05-18T18:13:06.151399+00:00"
+      },
+      {
+        "type": "runtime_state_desync",
+        "reason": "runtime_state_desync",
+        "detail": "Rejected destructive rewrite of `src/App.tsx`: replacement deletes most of the existing file or removes bootstrap code.",
+        "at": "2026-05-18T18:13:57.752111+00:00"
+      }
+    ],
+    "execution_graph": {
+      "nodes": {
+        "scaffold_workspace": "COMPLETED",
+        "mutation_execution": "COMPLETED",
+        "reference_validation": "COMPLETED"
+      },
+      "last_node": "reference_validation",
+      "last_status": "COMPLETED"
+    },
+    "runtime_contract": {
+      "runtime_contracts_valid": true,
+      "runtime_contract_version": 1,
+      "registered_receipt_collectors": {
+        "generate_backend": "ExecutionReceiptEngine.collect_backend_receipt",
+        "generate_frontend": "ExecutionReceiptEngine.collect_frontend_receipt",
+        "implement_features": "ExecutionReceiptEngine.collect_implementation_receipt",
+        "mutation_execution": "ExecutionReceiptEngine.collect_implementation_receipt",
+        "_generic": "ExecutionReceiptEngine.collect_receipt"
+      },
+      "missing_runtime_interfaces": [],
+      "incompatible_engine_versions": [],
+      "stale_orchestrator_calls": [],
+      "collector_signature_issues": []
+    },
+    "mutation_sync": {
+      "mutation_revision": 4,
+      "patch_generation_id": 4,
+      "file_versions": {
+        "src/App.tsx": {
+          "file_version": 2,
+          "content_hash": "67a3b6d21f6b8ebd",
+          "last_read_revision": 4,
+          "last_mutated_revision": 4,
+          "requires_fresh_read": true,
+          "synchronized_context": true
+        },
+        "index.html": {
+          "file_version": 1,
+          "content_hash": "bf2d87d29e07d421",
+          "last_read_revision": 3,
+          "last_mutated_revision": 2,
+          "requires_fresh_read": false,
+          "synchronized_context": true
+        },
+        "src/main.tsx": {
+          "file_version": 1,
+          "content_hash": "832842269af94b05",
+          "last_read_revision": 3,
+          "last_mutated_revision": 3,
+          "requires_fresh_read": true,
+          "synchronized_context": true
+        },
+        "WEB_REQUIREMENT_INPUT.md": {
+          "file_version": 1,
+          "content_hash": "2b0b3f1879d6b375",
+          "last_read_revision": 4,
+          "last_mutated_revision": 4,
+          "requires_fresh_read": true,
+          "synchronized_context": true
+        }
+      },
+      "search_block_cache": {},
+      "patch_plan_cache": {},
+      "pending_read_after_write": [],
+      "stale_retry_budget": {
+        "src/App.tsx": 1,
+        "index.html": 0,
+        "src/main.tsx": 1,
+        "WEB_REQUIREMENT_INPUT.md": 1
+      },
+      "repo_snapshot_revision": 11
+    },
+    "capability_revision": "f91e7045b992f39854ba3fba",
+    "topology_preset": "frontend_only",
+    "request_intent": {
+      "intent": "branding_refactor",
+      "requires_backend_generation": false,
+      "requires_frontend_generation": false,
+      "requires_dependency_regeneration": false,
+      "requires_architecture_planning": false,
+      "lightweight_mutation": true,
+      "analysis_only": false,
+      "documentation_only": false,
+      "reporting_only": false,
+      "diagnostics_only": false,
+      "reference_validation_only": true
+    },
+    "orchestration_profile": {
+      "profile_id": "fc46129cc981a072",
+      "profile_version": 1,
+      "intent": "branding_refactor",
+      "topology_preset": "rename_refactor",
+      "execution_mode": "lightweight_mutation",
+      "graph_mode": "minimal",
+      "capabilities": {
+        "has_frontend": true,
+        "has_backend": false,
+        "uses_react": true,
+        "uses_nextjs": false,
+        "uses_flutter": false,
+        "uses_express": false,
+        "uses_prisma": false,
+        "uses_typescript": true,
+        "uses_python": false,
+        "uses_go": false,
+        "uses_rust": false,
+        "has_infra": false,
+        "has_database": false,
+        "has_package_json": true,
+        "has_pubspec": false,
+        "is_monorepo": false,
+        "is_static_site": false,
+        "is_library_package": false
+      },
+      "capabilities_full": {
+        "has_frontend": true,
+        "has_backend": false,
+        "uses_react": true,
+        "uses_nextjs": false,
+        "uses_flutter": false,
+        "uses_express": false,
+        "uses_prisma": false,
+        "uses_typescript": true,
+        "uses_python": false,
+        "uses_go": false,
+        "uses_rust": false,
+        "has_infra": false,
+        "has_database": false,
+        "has_package_json": true,
+        "has_pubspec": false,
+        "is_monorepo": false,
+        "is_static_site": false,
+        "is_library_package": false,
+        "topology_preset": "frontend_only",
+        "source_roots": [
+          "src"
+        ],
+        "capability_revision": "f91e7045b992f39854ba3fba"
+      },
+      "execution_graph": {
+        "strategy": "capability_driven",
+        "topology_preset": "rename_refactor",
+        "request_intent": "branding_refactor",
+        "complexity_mode": "simple",
+        "feature_order": [],
+        "stages": [
+          {
+            "id": "scaffold_workspace",
+            "depends_on": [],
+            "node_type": "EXECUTION_NODE",
+            "instant_completion_allowed": true
+          },
+          {
+            "id": "mutation_execution",
+            "depends_on": [
+              "scaffold_workspace"
+            ],
+            "node_type": "EXECUTION_NODE"
+          },
+          {
+            "id": "reference_validation",
+            "depends_on": [
+              "mutation_execution"
+            ],
+            "node_type": "VALIDATION_NODE"
+          }
+        ],
+        "minimized": true
+      },
+      "planned_node_ids": [
+        "mutation_execution",
+        "reference_validation",
+        "scaffold_workspace"
+      ],
+      "required_validators": [
+        "reference_validation"
+      ],
+      "required_receipts": [
+        "mutation_execution"
+      ],
+      "completion_rules": {
+        "require_build": false,
+        "require_typecheck": false,
+        "require_runtime_operability": false,
+        "require_mutations": true,
+        "require_patch_evidence": true,
+        "require_patch_mutation": true,
+        "require_reference_validation": true,
+        "require_test_validation": false,
+        "require_analysis_receipt": false,
+        "require_docs_receipt": false,
+        "require_diagnostics_receipt": false,
+        "require_feature_coverage": false
+      },
+      "confidence": {
+        "intent_confidence": 0.9,
+        "topology_confidence": 0.55,
+        "capability_confidence": 0.6,
+        "validator_confidence": 0.9,
+        "graph_confidence": 0.85,
+        "stack_confidence": 0.95
+      },
+      "sandbox_stack": "node",
+      "sandbox_capabilities": {
+        "stacks": [
+          "node",
+          "generic"
+        ],
+        "toolchains": {
+          "node": true,
+          "python": false,
+          "flutter": false,
+          "go": false,
+          "rust": false,
+          "infra": false
+        }
+      },
+      "capability_matrix": {
+        "stacks": [
+          "node",
+          "generic"
+        ],
+        "toolchains": {
+          "node": true,
+          "python": false,
+          "flutter": false,
+          "go": false,
+          "rust": false,
+          "infra": false
+        }
+      },
+      "dispatch": {
+        "bootstrap_prisma": false,
+        "bootstrap_backend": false
+      },
+      "feature_plan_scope": "empty",
+      "frozen": true,
+      "frozen_at": "2026-05-18T18:13:06.144294+00:00"
+    },
+    "orchestration_profile_frozen": true,
+    "execution_learning": {
+      "failures": [
+        {
+          "category": "dependency_sync_failure",
+          "detail": "dependency_gate_failure :: Node `reference_validation` READY blocked; unmet dependencies: mutation_execution"
+        },
+        {
+          "category": "dependency_sync_failure",
+          "detail": "dependency_gate_failure :: Node `reference_validation` READY blocked; unmet dependencies: mutation_execution"
+        },
+        {
+          "category": "dependency_sync_failure",
+          "detail": "dependency_gate_failure :: Node `reference_validation` READY blocked; unmet dependencies: mutation_execution"
+        },
+        {
+          "category": "runtime_state_desync",
+          "detail": "runtime_state_desync :: Rejected destructive rewrite of `src/App.tsx`: replacement deletes most of the existing file or removes bootstrap code."
+        }
+      ]
+    },
+    "execution_convergence": {
+      "last_reasoning_signature": "read_file:{\"end_line\": 470, \"file\": \"src/App.tsx\", \"start_line\": 430}|54d2f7a9e60aa611",
+      "reasoning_repeat_count": 1,
+      "tool_sequences": [
+        "search_codebase",
+        "search_codebase",
+        "search_codebase",
+        "read_file",
+        "read_file",
+        "search_codebase",
+        "apply_structural_patch",
+        "read_file",
+        "apply_structural_patch",
+        "apply_structural_patch",
+        "apply_structural_patch",
+        "apply_structural_patch",
+        "apply_structural_patch",
+        "apply_structural_patch",
+        "read_file",
+        "read_file"
+      ],
+      "fingerprints": [
+        "535dab393a370aee1f1e8eae",
+        "9ee32ae5036ad4ce8e34da5e",
+        "f4ce650d2beeab476dce35d3"
+      ],
+      "semantic_stagnation_count": 1,
+      "semantic_mutation_progress": 2,
+      "execution_converged": true,
+      "convergence_reason": "lightweight_mutation_finalized"
+    },
+    "applied_mutation_files": [
+      "src/App.tsx",
+      "index.html",
+      "src/main.tsx",
+      "WEB_REQUIREMENT_INPUT.md"
+    ],
+    "applied_mutation_events": [
+      {
+        "path": "src/App.tsx",
+        "mutation_revision": 1,
+        "patch_generation_id": 1,
+        "hash_before": "767820baa195dbef",
+        "hash_after": "b1d590c60855378d"
+      },
+      {
+        "path": "index.html",
+        "mutation_revision": 2,
+        "patch_generation_id": 2,
+        "hash_before": "e793304c8d114c01",
+        "hash_after": "bf2d87d29e07d421"
+      },
+      {
+        "path": "src/main.tsx",
+        "mutation_revision": 3,
+        "patch_generation_id": 3,
+        "hash_before": "832842269af94b05",
+        "hash_after": "832842269af94b05"
+      },
+      {
+        "path": "WEB_REQUIREMENT_INPUT.md",
+        "mutation_revision": 4,
+        "patch_generation_id": 4,
+        "hash_before": "3c1453f5df95192a",
+        "hash_after": "2b0b3f1879d6b375"
+      },
+      {
+        "path": "src/App.tsx",
+        "mutation_revision": 4,
+        "patch_generation_id": 4,
+        "hash_before": "b1d590c60855378d",
+        "hash_after": "67a3b6d21f6b8ebd"
+      }
+    ],
+    "patch_reconciliation": {
+      "retry_used": {
+        "src/App.tsx": true
+      }
+    },
+    "graph_reconciliation_snapshots": [
+      {
+        "snapshot": {
+          "nodes": {
+            "scaffold_workspace": "COMPLETED",
+            "mutation_execution": "RUNNING",
+            "reference_validation": "PENDING"
+          },
+          "graph_outcome": ""
+        },
+        "initiator": "agent.executor.pre_finalize"
+      }
+    ],
+    "graph_outcome": "SUCCESS",
+    "repo_capabilities": {
+      "has_frontend": true,
+      "has_backend": false,
+      "uses_react": true,
+      "uses_nextjs": false,
+      "uses_flutter": false,
+      "uses_express": false,
+      "uses_prisma": false,
+      "uses_typescript": true,
+      "uses_python": false,
+      "uses_go": false,
+      "uses_rust": false,
+      "has_infra": false,
+      "has_database": false,
+      "has_package_json": true,
+      "has_pubspec": false,
+      "is_monorepo": false,
+      "is_static_site": false,
+      "is_library_package": false,
+      "topology_preset": "frontend_only",
+      "source_roots": [
+        "src"
+      ],
+      "capability_revision": "f91e7045b992f39854ba3fba"
+    },
+    "semantic_convergence": true
+  },
+  "evidence_store": {
+    "node_evidence": {
+      "scaffold_workspace": {
+        "receipt_id": "d4c92e1d995b59a32b4bec67"
+      },
+      "implement_features": {
+        "artifacts": [
+          "src/App.tsx",
+          "index.html",
+          "src/main.tsx",
+          "WEB_REQUIREMENT_INPUT.md"
+        ],
+        "commands": [],
+        "meta": {
+          "patch_mutations": [
+            {
+              "path": "src/App.tsx",
+              "mutation_revision": 1,
+              "patch_generation_id": 1,
+              "hash_before": "767820baa195dbef",
+              "hash_after": "67a3b6d21f6b8ebd",
+              "synchronized_context": true,
+              "at": "2026-05-18T18:13:20.469271+00:00",
+              "initiator": "agent.tool_registry.apply_structural_patch"
+            },
+            {
+              "path": "index.html",
+              "mutation_revision": 2,
+              "patch_generation_id": 2,
+              "hash_before": "e793304c8d114c01",
+              "hash_after": "bf2d87d29e07d421",
+              "synchronized_context": true,
+              "at": "2026-05-18T18:13:29.637258+00:00",
+              "initiator": "agent.tool_registry.apply_structural_patch"
+            },
+            {
+              "path": "src/main.tsx",
+              "mutation_revision": 3,
+              "patch_generation_id": 3,
+              "hash_before": "832842269af94b05",
+              "hash_after": "832842269af94b05",
+              "synchronized_context": true,
+              "at": "2026-05-18T18:14:00.148267+00:00",
+              "initiator": "agent.tool_registry.apply_structural_patch"
+            },
+            {
+              "path": "WEB_REQUIREMENT_INPUT.md",
+              "mutation_revision": 4,
+              "patch_generation_id": 4,
+              "hash_before": "3c1453f5df95192a",
+              "hash_after": "2b0b3f1879d6b375",
+              "synchronized_context": true,
+              "at": "2026-05-18T18:14:09.602794+00:00",
+              "initiator": "react_executor.rename_sweep"
+            },
+            {
+              "path": "src/App.tsx",
+              "mutation_revision": 4,
+              "patch_generation_id": 4,
+              "hash_before": "b1d590c60855378d",
+              "hash_after": "67a3b6d21f6b8ebd",
+              "synchronized_context": true,
+              "at": "2026-05-18T18:14:09.602996+00:00",
+              "initiator": "react_executor.rename_sweep"
+            }
+          ]
+        }
+      },
+      "mutation_execution": {
+        "artifacts": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "src/App.tsx",
+          "index.html",
+          "src/main.tsx"
+        ],
+        "commands": [],
+        "meta": {
+          "mutation_revision": 4
+        },
+        "execution_receipt": {
+          "receipt_id": "8d272cac90f332f3906e294b",
+          "node_id": "implement_features",
+          "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+          "initiator": "agent.executor.lightweight",
+          "at": "2026-05-18T18:14:09.614088+00:00",
+          "artifacts": [
+            "WEB_REQUIREMENT_INPUT.md",
+            "index.html",
+            "src/App.tsx",
+            "src/main.tsx"
+          ],
+          "artifact_hashes": {
+            "src/App.tsx": "67a3b6d21f6b8ebd",
+            "index.html": "bf2d87d29e07d421",
+            "src/main.tsx": "832842269af94b05",
+            "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375"
+          },
+          "runtime_checks": [
+            {
+              "check": "feature_coverage",
+              "ok": true,
+              "detail": "waived_by_orchestration_profile"
+            },
+            {
+              "check": "feature_dependency_graph",
+              "ok": true,
+              "detail": "waived for mutation phase"
+            },
+            {
+              "check": "synchronized_context",
+              "ok": true,
+              "detail": "sync=True"
+            },
+            {
+              "check": "artifacts_on_disk",
+              "ok": true,
+              "detail": "ok"
+            },
+            {
+              "check": "mutation_evidence",
+              "ok": true,
+              "detail": "mutation_revision=4"
+            }
+          ],
+          "validation_outputs": [
+            {
+              "required_features": [],
+              "feature_artifacts": {},
+              "phase": "mutation",
+              "feature_coverage_evidence": [],
+              "blocking_features": [],
+              "coverage_summary": {
+                "ok": true,
+                "implemented": [],
+                "partial": [],
+                "inferred": [],
+                "missing": []
+              }
+            }
+          ],
+          "dependency_proofs": [
+            {
+              "check": "dependencies_installed",
+              "ok": false,
+              "detail": ""
+            }
+          ],
+          "mutation_revision": 4,
+          "checks_passed": true,
+          "rejection_reasons": [],
+          "receipt_kind": "execution",
+          "meta": {
+            "collector": "implementation",
+            "phase": "mutation"
+          },
+          "executable_checks": [],
+          "runtime_boot_checks": [],
+          "import_resolution_checks": [],
+          "prisma_generation_checks": [],
+          "route_registration_checks": [],
+          "dependency_resolution_graph": [],
+          "operability_proof": "incomplete",
+          "runtime_operability_score": 0.0
+        },
+        "receipt_id": "6cc67646d10931ada3679d45"
+      },
+      "reference_validation": {
+        "receipt_id": "b34edfc447371f6a70e50620"
+      }
+    },
+    "execution_receipts": [
+      {
+        "receipt_id": "d4c92e1d995b59a32b4bec67",
+        "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "node_id": "scaffold_workspace",
+        "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "initiator": "runtime.mark_execution_node",
+        "evidence_summary": [
+          {
+            "check": "check",
+            "ok": true,
+            "detail": "runtime_state.workspace_realized=True"
+          },
+          {
+            "check": "check",
+            "ok": true,
+            "detail": "runtime_state.topology_valid=True"
+          }
+        ],
+        "artifact_hashes": {},
+        "at": "2026-05-18T18:12:58.184500+00:00"
+      },
+      {
+        "receipt_id": "8d272cac90f332f3906e294b",
+        "node_id": "implement_features",
+        "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "initiator": "agent.executor.lightweight",
+        "at": "2026-05-18T18:14:09.614088+00:00",
+        "artifacts": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "index.html",
+          "src/App.tsx",
+          "src/main.tsx"
+        ],
+        "artifact_hashes": {
+          "src/App.tsx": "67a3b6d21f6b8ebd",
+          "index.html": "bf2d87d29e07d421",
+          "src/main.tsx": "832842269af94b05",
+          "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375"
+        },
+        "runtime_checks": [
+          {
+            "check": "feature_coverage",
+            "ok": true,
+            "detail": "waived_by_orchestration_profile"
+          },
+          {
+            "check": "feature_dependency_graph",
+            "ok": true,
+            "detail": "waived for mutation phase"
+          },
+          {
+            "check": "synchronized_context",
+            "ok": true,
+            "detail": "sync=True"
+          },
+          {
+            "check": "artifacts_on_disk",
+            "ok": true,
+            "detail": "ok"
+          },
+          {
+            "check": "mutation_evidence",
+            "ok": true,
+            "detail": "mutation_revision=4"
+          }
+        ],
+        "validation_outputs": [
+          {
+            "required_features": [],
+            "feature_artifacts": {},
+            "phase": "mutation",
+            "feature_coverage_evidence": [],
+            "blocking_features": [],
+            "coverage_summary": {
+              "ok": true,
+              "implemented": [],
+              "partial": [],
+              "inferred": [],
+              "missing": []
+            }
+          }
+        ],
+        "dependency_proofs": [
+          {
+            "check": "dependencies_installed",
+            "ok": false,
+            "detail": ""
+          }
+        ],
+        "mutation_revision": 4,
+        "checks_passed": true,
+        "rejection_reasons": [],
+        "receipt_kind": "execution",
+        "meta": {
+          "collector": "implementation",
+          "phase": "mutation"
+        },
+        "executable_checks": [],
+        "runtime_boot_checks": [],
+        "import_resolution_checks": [],
+        "prisma_generation_checks": [],
+        "route_registration_checks": [],
+        "dependency_resolution_graph": [],
+        "operability_proof": "incomplete",
+        "runtime_operability_score": 0.0
+      },
+      {
+        "receipt_id": "3adc3469b4c25da23901c5ac",
+        "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "node_id": "mutation_execution",
+        "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "initiator": "agent.executor.lightweight",
+        "evidence_summary": [
+          {
+            "check": "feature_coverage",
+            "ok": true,
+            "detail": "waived_by_orchestration_profile"
+          },
+          {
+            "check": "feature_dependency_graph",
+            "ok": true,
+            "detail": "waived for mutation phase"
+          },
+          {
+            "check": "synchronized_context",
+            "ok": true,
+            "detail": "sync=True"
+          },
+          {
+            "check": "artifacts_on_disk",
+            "ok": true,
+            "detail": "ok"
+          },
+          {
+            "check": "mutation_evidence",
+            "ok": true,
+            "detail": "mutation_revision=4"
+          },
+          {
+            "required_features": [],
+            "feature_artifacts": {},
+            "phase": "mutation",
+            "feature_coverage_evidence": [],
+            "blocking_features": [],
+            "coverage_summary": {
+              "ok": true,
+              "implemented": [],
+              "partial": [],
+              "inferred": [],
+              "missing": []
+            }
+          },
+          {
+            "check": "dependencies_installed",
+            "ok": false,
+            "detail": ""
+          }
+        ],
+        "artifact_hashes": {
+          "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375",
+          "src/App.tsx": "67a3b6d21f6b8ebd",
+          "index.html": "bf2d87d29e07d421",
+          "src/main.tsx": "832842269af94b05"
+        },
+        "at": "2026-05-18T18:14:09.614810+00:00"
+      },
+      {
+        "receipt_id": "6cc67646d10931ada3679d45",
+        "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "node_id": "mutation_execution",
+        "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "initiator": "agent.executor",
+        "evidence_summary": [
+          {
+            "check": "waiver",
+            "ok": true,
+            "detail": "lightweight_profile"
+          }
+        ],
+        "artifact_hashes": {
+          "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375",
+          "src/App.tsx": "67a3b6d21f6b8ebd",
+          "index.html": "bf2d87d29e07d421",
+          "src/main.tsx": "832842269af94b05"
+        },
+        "at": "2026-05-18T18:14:09.615121+00:00"
+      },
+      {
+        "receipt_id": "b34edfc447371f6a70e50620",
+        "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "node_id": "reference_validation",
+        "execution_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "initiator": "agent.executor",
+        "evidence_summary": [
+          {
+            "check": "waiver",
+            "ok": true,
+            "detail": "reference_validation_passed:replaced:Techcommerce->VictorHub"
+          }
+        ],
+        "artifact_hashes": {},
+        "at": "2026-05-18T18:14:09.623552+00:00"
+      }
+    ],
+    "integrity_events": [
+      {
+        "event": "runtime_state_reconciled",
+        "payload": {
+          "mismatches": [],
+          "initiator": "runtime.mark_execution_node"
+        },
+        "at": "2026-05-18T18:12:58.182734+00:00"
+      },
+      {
+        "event": "evidence_completion_committed",
+        "payload": {
+          "node": "scaffold_workspace",
+          "receipt_id": "d4c92e1d995b59a32b4bec67"
+        },
+        "at": "2026-05-18T18:12:58.184539+00:00"
+      },
+      {
+        "event": "evidence_completion_committed",
+        "payload": {
+          "node": "mutation_execution",
+          "receipt_id": "6cc67646d10931ada3679d45"
+        },
+        "at": "2026-05-18T18:14:09.615176+00:00"
+      },
+      {
+        "event": "evidence_completion_committed",
+        "payload": {
+          "node": "reference_validation",
+          "receipt_id": "b34edfc447371f6a70e50620"
+        },
+        "at": "2026-05-18T18:14:09.623586+00:00"
+      }
+    ],
+    "mutation_evidence": {
+      "implement_features": [
+        {
+          "path": "src/App.tsx",
+          "mutation_revision": 1,
+          "patch_generation_id": 1,
+          "hash_before": "767820baa195dbef",
+          "hash_after": "67a3b6d21f6b8ebd",
+          "synchronized_context": true,
+          "at": "2026-05-18T18:13:20.469271+00:00",
+          "evidence_kind": "mutation",
+          "initiator": "agent.tool_registry.apply_structural_patch"
+        },
+        {
+          "path": "index.html",
+          "mutation_revision": 2,
+          "patch_generation_id": 2,
+          "hash_before": "e793304c8d114c01",
+          "hash_after": "bf2d87d29e07d421",
+          "synchronized_context": true,
+          "at": "2026-05-18T18:13:29.637258+00:00",
+          "evidence_kind": "mutation",
+          "initiator": "agent.tool_registry.apply_structural_patch"
+        },
+        {
+          "path": "src/main.tsx",
+          "mutation_revision": 3,
+          "patch_generation_id": 3,
+          "hash_before": "832842269af94b05",
+          "hash_after": "832842269af94b05",
+          "synchronized_context": true,
+          "at": "2026-05-18T18:14:00.148267+00:00",
+          "evidence_kind": "mutation",
+          "initiator": "agent.tool_registry.apply_structural_patch"
+        },
+        {
+          "path": "WEB_REQUIREMENT_INPUT.md",
+          "mutation_revision": 4,
+          "patch_generation_id": 4,
+          "hash_before": "3c1453f5df95192a",
+          "hash_after": "2b0b3f1879d6b375",
+          "synchronized_context": true,
+          "at": "2026-05-18T18:14:09.602794+00:00",
+          "evidence_kind": "mutation",
+          "initiator": "react_executor.rename_sweep"
+        },
+        {
+          "path": "src/App.tsx",
+          "mutation_revision": 4,
+          "patch_generation_id": 4,
+          "hash_before": "b1d590c60855378d",
+          "hash_after": "67a3b6d21f6b8ebd",
+          "synchronized_context": true,
+          "at": "2026-05-18T18:14:09.602996+00:00",
+          "evidence_kind": "mutation",
+          "initiator": "react_executor.rename_sweep"
+        }
+      ],
+      "mutation_execution": [
+        {
+          "path": "WEB_REQUIREMENT_INPUT.md",
+          "mutation_revision": 4,
+          "patch_generation_id": 4,
+          "hash_before": "3c1453f5df95192a",
+          "hash_after": "2b0b3f1879d6b375",
+          "synchronized_context": false,
+          "kind": "deterministic_rename",
+          "evidence_kind": "mutation",
+          "initiator": "react_executor.rename_sweep"
+        },
+        {
+          "path": "src/App.tsx",
+          "mutation_revision": 4,
+          "patch_generation_id": 4,
+          "hash_before": "b1d590c60855378d",
+          "hash_after": "67a3b6d21f6b8ebd",
+          "synchronized_context": false,
+          "kind": "deterministic_rename",
+          "evidence_kind": "mutation",
+          "initiator": "react_executor.rename_sweep"
+        }
+      ]
+    },
+    "feature_coverage_report": [],
+    "feature_coverage_ok": true,
+    "execution_receipts_by_node": {
+      "mutation_execution": {
+        "receipt_id": "8d272cac90f332f3906e294b",
+        "node_id": "implement_features",
+        "run_id": "41cb862e-7447-4398-904f-72982c2b8fc3",
+        "initiator": "agent.executor.lightweight",
+        "at": "2026-05-18T18:14:09.614088+00:00",
+        "artifacts": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "index.html",
+          "src/App.tsx",
+          "src/main.tsx"
+        ],
+        "artifact_hashes": {
+          "src/App.tsx": "67a3b6d21f6b8ebd",
+          "index.html": "bf2d87d29e07d421",
+          "src/main.tsx": "832842269af94b05",
+          "WEB_REQUIREMENT_INPUT.md": "2b0b3f1879d6b375"
+        },
+        "runtime_checks": [
+          {
+            "check": "feature_coverage",
+            "ok": true,
+            "detail": "waived_by_orchestration_profile"
+          },
+          {
+            "check": "feature_dependency_graph",
+            "ok": true,
+            "detail": "waived for mutation phase"
+          },
+          {
+            "check": "synchronized_context",
+            "ok": true,
+            "detail": "sync=True"
+          },
+          {
+            "check": "artifacts_on_disk",
+            "ok": true,
+            "detail": "ok"
+          },
+          {
+            "check": "mutation_evidence",
+            "ok": true,
+            "detail": "mutation_revision=4"
+          }
+        ],
+        "validation_outputs": [
+          {
+            "required_features": [],
+            "feature_artifacts": {},
+            "phase": "mutation",
+            "feature_coverage_evidence": [],
+            "blocking_features": [],
+            "coverage_summary": {
+              "ok": true,
+              "implemented": [],
+              "partial": [],
+              "inferred": [],
+              "missing": []
+            }
+          }
+        ],
+        "dependency_proofs": [
+          {
+            "check": "dependencies_installed",
+            "ok": false,
+            "detail": ""
+          }
+        ],
+        "mutation_revision": 4,
+        "checks_passed": true,
+        "rejection_reasons": [],
+        "receipt_kind": "execution",
+        "meta": {
+          "collector": "implementation",
+          "phase": "mutation"
+        },
+        "executable_checks": [],
+        "runtime_boot_checks": [],
+        "import_resolution_checks": [],
+        "prisma_generation_checks": [],
+        "route_registration_checks": [],
+        "dependency_resolution_graph": [],
+        "operability_proof": "incomplete",
+        "runtime_operability_score": 0.0
+      }
+    }
+  },
+  "completion_evaluation": {
+    "branch_active": true,
+    "graph_evidence_complete": true,
+    "graph_missing": [],
+    "build_evidence_valid": true,
+    "require_build": false,
+    "patches_or_docs_only": true,
+    "implementation_invariant_ok": true,
+    "implementation_invariant_detail": "implement_features not completed",
+    "validation_stages_satisfied": true,
+    "completion_rules": {
+      "require_build": false,
+      "require_typecheck": false,
+      "require_runtime_operability": false,
+      "require_mutations": true,
+      "require_patch_evidence": true,
+      "require_patch_mutation": true,
+      "require_reference_validation": true,
+      "require_test_validation": false,
+      "require_analysis_receipt": false,
+      "require_docs_receipt": false,
+      "require_diagnostics_receipt": false,
+      "require_feature_coverage": false
+    },
+    "runtime_complete": true
+  },
+  "orchestration_telemetry": [
+    {
+      "event": "topology_receipt_invalidated",
+      "payload": {
+        "reason": "filesystem_mutation",
+        "source": "agent.tool_registry.apply_structural_patch"
+      },
+      "at": "2026-05-18T18:14:00.148188+00:00"
+    },
+    {
+      "event": "mutation_evidence_recorded",
+      "payload": {
+        "node": "implement_features",
+        "path": "src/main.tsx",
+        "mutation_revision": 3
+      },
+      "at": "2026-05-18T18:14:00.148277+00:00"
+    },
+    {
+      "event": "cache_invalidated",
+      "payload": {
+        "paths": [
+          "src/main.tsx"
+        ],
+        "mutation_revision": 3
+      },
+      "at": "2026-05-18T18:14:00.148294+00:00"
+    },
+    {
+      "event": "mutation_revision_advanced",
+      "payload": {
+        "revision": 3,
+        "patch_generation_id": 3
+      },
+      "at": "2026-05-18T18:14:00.148297+00:00"
+    },
+    {
+      "event": "topology_authority_conflict",
+      "payload": {
+        "runtime_hash": "820831cd7b2f16017a328ec60dadcf25",
+        "receipt_hash": "820831cd7b2f16017a328ec60dadcf25"
+      },
+      "at": "2026-05-18T18:14:00.148613+00:00"
+    },
+    {
+      "event": "runtime_state_commit",
+      "payload": {
+        "source": "runtime_authority.validate_topology_realization",
+        "reason": "topology_receipt_applied",
+        "changes": {
+          "workspace_realized": true,
+          "topology_valid": true,
+          "manifests_valid": true
+        }
+      },
+      "at": "2026-05-18T18:14:00.148623+00:00"
+    },
+    {
+      "event": "topology_validation",
+      "payload": {
+        "topology_receipt_id": "f91d767684eb787baa7f5b048f478ac2",
+        "topology_hash": "820831cd7b2f16017a328ec60dadcf25",
+        "topology_revision": 7,
+        "expected_dirs": [
+          "src"
+        ],
+        "missing_dirs": [],
+        "expected_manifests": [
+          "package.json"
+        ],
+        "missing_manifests": [],
+        "topology_valid": true,
+        "receipt_key": "topology_realization_receipt"
+      },
+      "at": "2026-05-18T18:14:00.148627+00:00"
+    },
+    {
+      "event": "topology_receipt_generated",
+      "payload": {
+        "source": "agent.tool_registry.apply_structural_patch",
+        "topology_revision": 7,
+        "topology_hash": "820831cd7b2f16017a328ec60dadcf25",
+        "topology_valid": true,
+        "scan_mode": "planned"
+      },
+      "at": "2026-05-18T18:14:00.148630+00:00"
+    },
+    {
+      "event": "topology_receipt_regenerated_after_mutation",
+      "payload": {
+        "initiator": "agent.tool_registry.apply_structural_patch",
+        "mutation_revision": 3,
+        "topology_valid": true,
+        "topology_revision": 7
+      },
+      "at": "2026-05-18T18:14:00.148633+00:00"
+    },
+    {
+      "event": "mutation_context_invalidated",
+      "payload": {
+        "paths": [
+          "src/main.tsx"
+        ],
+        "mutation_revision": 3,
+        "initiator": "agent.tool_registry.apply_structural_patch"
+      },
+      "at": "2026-05-18T18:14:00.148641+00:00"
+    },
+    {
+      "event": "topology_validation",
+      "payload": {
+        "topology_receipt_id": "e67ec02b86ef123c229cfc5cba6b0bb3",
+        "topology_hash": "bbf3ff9010912162c0d00b4d1e0ba2fd",
+        "topology_revision": 8,
+        "expected_dirs": [
+          "src"
+        ],
+        "missing_dirs": [],
+        "expected_manifests": [
+          "package.json"
+        ],
+        "missing_manifests": [],
+        "topology_valid": true,
+        "receipt_key": "topology_realization_receipt"
+      },
+      "at": "2026-05-18T18:14:00.149000+00:00"
+    },
+    {
+      "event": "topology_receipt_generated",
+      "payload": {
+        "source": "agent.tool_registry.apply_structural_patch",
+        "topology_revision": 8,
+        "topology_hash": "bbf3ff9010912162c0d00b4d1e0ba2fd",
+        "topology_valid": true,
+        "scan_mode": "planned"
+      },
+      "at": "2026-05-18T18:14:00.149004+00:00"
+    },
+    {
+      "event": "mutation_context_reconciled",
+      "payload": {
+        "paths": [
+          "src/main.tsx"
+        ],
+        "missing": [],
+        "mutation_revision": 3,
+        "topology_valid": true,
+        "initiator": "agent.tool_registry.apply_structural_patch"
+      },
+      "at": "2026-05-18T18:14:00.149008+00:00"
+    },
+    {
+      "event": "patch_apply_success",
+      "payload": {
+        "applied_files": [
+          "src/main.tsx"
+        ],
+        "mutation_revision": 3,
+        "patch_generation_id": 3
+      },
+      "at": "2026-05-18T18:14:00.149160+00:00"
+    },
+    {
+      "event": "stale_context_detected",
+      "payload": {
+        "path": "index.html",
+        "recovery": "auto_read_file"
+      },
+      "at": "2026-05-18T18:14:04.769124+00:00"
+    },
+    {
+      "event": "runtime_state_commit",
+      "payload": {
+        "source": "react_executor.rename_sweep",
+        "reason": "topology_receipt_invalidated",
+        "changes": {
+          "workspace_realized": false,
+          "topology_valid": false,
+          "manifests_valid": false
+        }
+      },
+      "at": "2026-05-18T18:14:09.602486+00:00"
+    },
+    {
+      "event": "topology_receipt_invalidated",
+      "payload": {
+        "reason": "filesystem_mutation",
+        "source": "react_executor.rename_sweep"
+      },
+      "at": "2026-05-18T18:14:09.602496+00:00"
+    },
+    {
+      "event": "mutation_evidence_recorded",
+      "payload": {
+        "node": "implement_features",
+        "path": "WEB_REQUIREMENT_INPUT.md",
+        "mutation_revision": 4
+      },
+      "at": "2026-05-18T18:14:09.602812+00:00"
+    },
+    {
+      "event": "mutation_evidence_recorded",
+      "payload": {
+        "node": "implement_features",
+        "path": "src/App.tsx",
+        "mutation_revision": 4
+      },
+      "at": "2026-05-18T18:14:09.603006+00:00"
+    },
+    {
+      "event": "cache_invalidated",
+      "payload": {
+        "paths": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "src/App.tsx"
+        ],
+        "mutation_revision": 4
+      },
+      "at": "2026-05-18T18:14:09.603034+00:00"
+    },
+    {
+      "event": "mutation_revision_advanced",
+      "payload": {
+        "revision": 4,
+        "patch_generation_id": 4
+      },
+      "at": "2026-05-18T18:14:09.603040+00:00"
+    },
+    {
+      "event": "topology_authority_conflict",
+      "payload": {
+        "runtime_hash": "eb12c7f415fda91ed37b3ed325592d08",
+        "receipt_hash": "eb12c7f415fda91ed37b3ed325592d08"
+      },
+      "at": "2026-05-18T18:14:09.603515+00:00"
+    },
+    {
+      "event": "runtime_state_commit",
+      "payload": {
+        "source": "runtime_authority.validate_topology_realization",
+        "reason": "topology_receipt_applied",
+        "changes": {
+          "workspace_realized": true,
+          "topology_valid": true,
+          "manifests_valid": true
+        }
+      },
+      "at": "2026-05-18T18:14:09.603530+00:00"
+    },
+    {
+      "event": "topology_validation",
+      "payload": {
+        "topology_receipt_id": "ad07e615c0cabb4a84f68704c1e7b86d",
+        "topology_hash": "eb12c7f415fda91ed37b3ed325592d08",
+        "topology_revision": 9,
+        "expected_dirs": [
+          "src"
+        ],
+        "missing_dirs": [],
+        "expected_manifests": [
+          "package.json"
+        ],
+        "missing_manifests": [],
+        "topology_valid": true,
+        "receipt_key": "topology_realization_receipt"
+      },
+      "at": "2026-05-18T18:14:09.603538+00:00"
+    },
+    {
+      "event": "topology_receipt_generated",
+      "payload": {
+        "source": "react_executor.rename_sweep",
+        "topology_revision": 9,
+        "topology_hash": "eb12c7f415fda91ed37b3ed325592d08",
+        "topology_valid": true,
+        "scan_mode": "planned"
+      },
+      "at": "2026-05-18T18:14:09.603545+00:00"
+    },
+    {
+      "event": "topology_receipt_regenerated_after_mutation",
+      "payload": {
+        "initiator": "react_executor.rename_sweep",
+        "mutation_revision": 4,
+        "topology_valid": true,
+        "topology_revision": 9
+      },
+      "at": "2026-05-18T18:14:09.603552+00:00"
+    },
+    {
+      "event": "mutation_context_invalidated",
+      "payload": {
+        "paths": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "src/App.tsx"
+        ],
+        "mutation_revision": 4,
+        "initiator": "react_executor.rename_sweep"
+      },
+      "at": "2026-05-18T18:14:09.603567+00:00"
+    },
+    {
+      "event": "topology_validation",
+      "payload": {
+        "topology_receipt_id": "8e0c8cb43a17d8c3313c969244d01ddb",
+        "topology_hash": "e30e7ccee24c60ee1451b25a6683f6a1",
+        "topology_revision": 10,
+        "expected_dirs": [
+          "src"
+        ],
+        "missing_dirs": [],
+        "expected_manifests": [
+          "package.json"
+        ],
+        "missing_manifests": [],
+        "topology_valid": true,
+        "receipt_key": "topology_realization_receipt"
+      },
+      "at": "2026-05-18T18:14:09.604243+00:00"
+    },
+    {
+      "event": "topology_receipt_generated",
+      "payload": {
+        "source": "react_executor.rename_sweep",
+        "topology_revision": 10,
+        "topology_hash": "e30e7ccee24c60ee1451b25a6683f6a1",
+        "topology_valid": true,
+        "scan_mode": "planned"
+      },
+      "at": "2026-05-18T18:14:09.604249+00:00"
+    },
+    {
+      "event": "mutation_context_reconciled",
+      "payload": {
+        "paths": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "src/App.tsx"
+        ],
+        "missing": [],
+        "mutation_revision": 4,
+        "topology_valid": true,
+        "initiator": "react_executor.rename_sweep"
+      },
+      "at": "2026-05-18T18:14:09.604255+00:00"
+    },
+    {
+      "event": "mutation_evidence_recorded",
+      "payload": {
+        "node": "mutation_execution",
+        "path": "WEB_REQUIREMENT_INPUT.md",
+        "mutation_revision": 4
+      },
+      "at": "2026-05-18T18:14:09.604349+00:00"
+    },
+    {
+      "event": "mutation_evidence_recorded",
+      "payload": {
+        "node": "mutation_execution",
+        "path": "src/App.tsx",
+        "mutation_revision": 4
+      },
+      "at": "2026-05-18T18:14:09.604575+00:00"
+    },
+    {
+      "event": "deterministic_rename_applied",
+      "payload": {
+        "files": [
+          "WEB_REQUIREMENT_INPUT.md",
+          "src/App.tsx"
+        ],
+        "old": "Techcommerce",
+        "new": "VictorHub",
+        "initiator": "react_executor.rename_sweep"
+      },
+      "at": "2026-05-18T18:14:09.605648+00:00"
+    },
+    {
+      "event": "orchestration_profile_applied",
+      "payload": {
+        "context": "evaluate_runtime_complete",
+        "profile_id": "fc46129cc981a072",
+        "execution_mode": "lightweight_mutation"
+      },
+      "at": "2026-05-18T18:14:09.605843+00:00"
+    },
+    {
+      "event": "completion_rule_applied",
+      "payload": {
+        "rules": {
+          "require_build": false,
+          "require_typecheck": false,
+          "require_runtime_operability": false,
+          "require_mutations": true,
+          "require_patch_evidence": true,
+          "require_patch_mutation": true,
+          "require_reference_validation": true,
+          "require_test_validation": false,
+          "require_analysis_receipt": false,
+          "require_docs_receipt": false,
+          "require_diagnostics_receipt": false,
+          "require_feature_coverage": false
+        },
+        "runtime_complete": false
+      },
+      "at": "2026-05-18T18:14:09.605849+00:00"
+    },
+    {
+      "event": "completion_truth_synced",
+      "payload": {
+        "runtime_complete": false,
+        "evaluation": {
+          "branch_active": true,
+          "graph_evidence_complete": false,
+          "graph_missing": [
+            "mutation_execution",
+            "reference_validation"
+          ],
+          "build_evidence_valid": true,
+          "require_build": false,
+          "patches_or_docs_only": true,
+          "implementation_invariant_ok": true,
+          "implementation_invariant_detail": "implement_features not completed",
+          "validation_stages_satisfied": false,
+          "completion_rules": {
+            "require_build": false,
+            "require_typecheck": false,
+            "require_runtime_operability": false,
+            "require_mutations": true,
+            "require_patch_evidence": true,
+            "require_patch_mutation": true,
+            "require_reference_validation": true,
+            "require_test_validation": false,
+            "require_analysis_receipt": false,
+            "require_docs_receipt": false,
+            "require_diagnostics_receipt": false,
+            "require_feature_coverage": false
+          },
+          "runtime_complete": false
+        },
+        "source": "react_executor.max_steps"
+      },
+      "at": "2026-05-18T18:14:09.605868+00:00"
+    },
+    {
+      "event": "orchestration_profile_applied",
+      "payload": {
+        "context": "evaluate_runtime_complete",
+        "profile_id": "fc46129cc981a072",
+        "execution_mode": "lightweight_mutation"
+      },
+      "at": "2026-05-18T18:14:09.606039+00:00"
+    },
+    {
+      "event": "completion_rule_applied",
+      "payload": {
+        "rules": {
+          "require_build": false,
+          "require_typecheck": false,
+          "require_runtime_operability": false,
+          "require_mutations": true,
+          "require_patch_evidence": true,
+          "require_patch_mutation": true,
+          "require_reference_validation": true,
+          "require_test_validation": false,
+          "require_analysis_receipt": false,
+          "require_docs_receipt": false,
+          "require_diagnostics_receipt": false,
+          "require_feature_coverage": false
+        },
+        "runtime_complete": false
+      },
+      "at": "2026-05-18T18:14:09.606044+00:00"
+    },
+    {
+      "event": "completion_truth_synced",
+      "payload": {
+        "runtime_complete": false,
+        "evaluation": {
+          "branch_active": true,
+          "graph_evidence_complete": false,
+          "graph_missing": [
+            "mutation_execution",
+            "reference_validation"
+          ],
+          "build_evidence_valid": true,
+          "require_build": false,
+          "patches_or_docs_only": true,
+          "implementation_invariant_ok": true,
+          "implementation_invariant_detail": "implement_features not completed",
+          "validation_stages_satisfied": false,
+          "completion_rules": {
+            "require_build": false,
+            "require_typecheck": false,
+            "require_runtime_operability": false,
+            "require_mutations": true,
+            "require_patch_evidence": true,
+            "require_patch_mutation": true,
+            "require_reference_validation": true,
+            "require_test_validation": false,
+            "require_analysis_receipt": false,
+            "require_docs_receipt": false,
+            "require_diagnostics_receipt": false,
+            "require_feature_coverage": false
+          },
+          "runtime_complete": false
+        },
+        "source": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.606054+00:00"
+    },
+    {
+      "event": "validator_skipped_by_profile",
+      "payload": {
+        "validator": "prisma_generate",
+        "applicable": false,
+        "required": false,
+        "reason": "not_in_orchestration_profile"
+      },
+      "at": "2026-05-18T18:14:09.609423+00:00"
+    },
+    {
+      "event": "runtime_state_commit",
+      "payload": {
+        "source": "runtime_authority.set_mode",
+        "reason": "orchestration_mode_change",
+        "changes": {
+          "orchestration_mode": "VALIDATION"
+        }
+      },
+      "at": "2026-05-18T18:14:09.609449+00:00"
+    },
+    {
+      "event": "lightweight_execution_mode",
+      "payload": {
+        "mode": "lightweight_mutation",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.609458+00:00"
+    },
+    {
+      "event": "graph_reconciliation_started",
+      "payload": {
+        "initiator": "agent.executor.pre_finalize"
+      },
+      "at": "2026-05-18T18:14:09.609483+00:00"
+    },
+    {
+      "event": "graph_reconciliation_completed",
+      "payload": {
+        "outcome": "SUCCESS",
+        "reason": "",
+        "initiator": "agent.executor.pre_finalize"
+      },
+      "at": "2026-05-18T18:14:09.609529+00:00"
+    },
+    {
+      "event": "feature_detection_started",
+      "payload": {
+        "phase": "mutation",
+        "required_count": 0,
+        "blocking_count": 0,
+        "analyze_count": 0,
+        "artifact_count": 4,
+        "initiator": "agent.executor.lightweight"
+      },
+      "at": "2026-05-18T18:14:09.613801+00:00"
+    },
+    {
+      "event": "feature_coverage_summary",
+      "payload": {
+        "phase": "mutation",
+        "coverage_ok": true,
+        "implemented": [],
+        "partial": [],
+        "inferred": [],
+        "missing": [],
+        "blocking": [],
+        "initiator": "agent.executor.lightweight"
+      },
+      "at": "2026-05-18T18:14:09.613822+00:00"
+    },
+    {
+      "event": "execution_receipt",
+      "payload": {
+        "node": "mutation_execution",
+        "receipt_id": "3adc3469b4c25da23901c5ac"
+      },
+      "at": "2026-05-18T18:14:09.614816+00:00"
+    },
+    {
+      "event": "execution_receipt_recorded",
+      "payload": {
+        "node": "mutation_execution",
+        "receipt_id": "8d272cac90f332f3906e294b",
+        "artifacts": 4
+      },
+      "at": "2026-05-18T18:14:09.614819+00:00"
+    },
+    {
+      "event": "completion_contract_satisfied",
+      "payload": {
+        "node": "mutation_execution",
+        "receipt_id": "8d272cac90f332f3906e294b"
+      },
+      "at": "2026-05-18T18:14:09.614821+00:00"
+    },
+    {
+      "event": "execution_receipt",
+      "payload": {
+        "node": "mutation_execution",
+        "receipt_id": "6cc67646d10931ada3679d45"
+      },
+      "at": "2026-05-18T18:14:09.615126+00:00"
+    },
+    {
+      "event": "execution_graph_transition",
+      "payload": {
+        "node": "mutation_execution",
+        "status": "COMPLETED",
+        "detail": "lightweight_mutation_complete",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.615163+00:00"
+    },
+    {
+      "event": "evidence_completion_committed",
+      "payload": {
+        "node": "mutation_execution",
+        "receipt_id": "6cc67646d10931ada3679d45"
+      },
+      "at": "2026-05-18T18:14:09.615178+00:00"
+    },
+    {
+      "event": "topology_selected",
+      "payload": {
+        "preset": "frontend_only",
+        "capabilities": {
+          "has_frontend": true,
+          "has_backend": false,
+          "uses_react": true,
+          "uses_nextjs": false,
+          "uses_flutter": false,
+          "uses_express": false,
+          "uses_prisma": false,
+          "uses_typescript": true,
+          "uses_python": false,
+          "uses_go": false,
+          "uses_rust": false,
+          "has_infra": false,
+          "has_database": false,
+          "has_package_json": true,
+          "has_pubspec": false,
+          "is_monorepo": false,
+          "is_static_site": false,
+          "is_library_package": false
+        }
+      },
+      "at": "2026-05-18T18:14:09.619503+00:00"
+    },
+    {
+      "event": "capabilities_recomputed",
+      "payload": {
+        "capability_revision": "f91e7045b992f39854ba3fba",
+        "topology_preset": "frontend_only"
+      },
+      "at": "2026-05-18T18:14:09.619514+00:00"
+    },
+    {
+      "event": "validator_applicable",
+      "payload": {
+        "validator": "reference_validation",
+        "applicable": true,
+        "required": true,
+        "reason": "capability_match"
+      },
+      "at": "2026-05-18T18:14:09.619567+00:00"
+    },
+    {
+      "event": "runtime_state_commit",
+      "payload": {
+        "source": "agent.executor",
+        "reason": "reference_validation_passed:replaced:Techcommerce->VictorHub",
+        "changes": {
+          "build_passed": true
+        }
+      },
+      "at": "2026-05-18T18:14:09.623321+00:00"
+    },
+    {
+      "event": "graph_semantic_validation_passed",
+      "payload": {
+        "stage_count": 3
+      },
+      "at": "2026-05-18T18:14:09.623376+00:00"
+    },
+    {
+      "event": "graph_init_commit",
+      "payload": {
+        "nodes_initialized": 3,
+        "mode": "VALIDATION"
+      },
+      "at": "2026-05-18T18:14:09.623380+00:00"
+    },
+    {
+      "event": "scheduler_activation_attempt",
+      "payload": {
+        "node": "reference_validation",
+        "target": "READY",
+        "initiator": "agent.executor",
+        "current": "PENDING"
+      },
+      "at": "2026-05-18T18:14:09.623406+00:00"
+    },
+    {
+      "event": "dependency_gate_passed",
+      "payload": {
+        "node": "reference_validation",
+        "target": "READY",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623408+00:00"
+    },
+    {
+      "event": "scheduler_activation_attempt",
+      "payload": {
+        "node": "reference_validation",
+        "target": "READY",
+        "initiator": "agent.executor",
+        "current": "PENDING"
+      },
+      "at": "2026-05-18T18:14:09.623449+00:00"
+    },
+    {
+      "event": "dependency_gate_passed",
+      "payload": {
+        "node": "reference_validation",
+        "target": "READY",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623452+00:00"
+    },
+    {
+      "event": "execution_graph_transition",
+      "payload": {
+        "node": "reference_validation",
+        "status": "READY",
+        "detail": "dependency_satisfied_activation",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623460+00:00"
+    },
+    {
+      "event": "execution_dispatch_validated",
+      "payload": {
+        "node": "reference_validation",
+        "status": "READY",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623462+00:00"
+    },
+    {
+      "event": "runtime_node_activated",
+      "payload": {
+        "node": "reference_validation",
+        "state": "READY",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623475+00:00"
+    },
+    {
+      "event": "scheduler_activation_attempt",
+      "payload": {
+        "node": "reference_validation",
+        "target": "RUNNING",
+        "initiator": "agent.executor",
+        "current": "READY"
+      },
+      "at": "2026-05-18T18:14:09.623501+00:00"
+    },
+    {
+      "event": "dependency_gate_passed",
+      "payload": {
+        "node": "reference_validation",
+        "target": "RUNNING",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623511+00:00"
+    },
+    {
+      "event": "execution_graph_transition",
+      "payload": {
+        "node": "reference_validation",
+        "status": "RUNNING",
+        "detail": "runtime_dispatch_activation",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623516+00:00"
+    },
+    {
+      "event": "execution_dispatch_validated",
+      "payload": {
+        "node": "reference_validation",
+        "status": "RUNNING",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623519+00:00"
+    },
+    {
+      "event": "dispatcher_activation",
+      "payload": {
+        "node": "reference_validation",
+        "state": "RUNNING",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623530+00:00"
+    },
+    {
+      "event": "execution_receipt",
+      "payload": {
+        "node": "reference_validation",
+        "receipt_id": "b34edfc447371f6a70e50620"
+      },
+      "at": "2026-05-18T18:14:09.623555+00:00"
+    },
+    {
+      "event": "execution_graph_transition",
+      "payload": {
+        "node": "reference_validation",
+        "status": "COMPLETED",
+        "detail": "reference_validation_passed:replaced:Techcommerce->VictorHub",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623575+00:00"
+    },
+    {
+      "event": "evidence_completion_committed",
+      "payload": {
+        "node": "reference_validation",
+        "receipt_id": "b34edfc447371f6a70e50620"
+      },
+      "at": "2026-05-18T18:14:09.623587+00:00"
+    },
+    {
+      "event": "graph_reconciliation_completed",
+      "payload": {
+        "outcome": "SUCCESS",
+        "reason": "",
+        "initiator": "agent.executor"
+      },
+      "at": "2026-05-18T18:14:09.623593+00:00"
+    },
+    {
+      "event": "execution_converged",
+      "payload": {
+        "reason": "lightweight_mutation_finalized"
+      },
+      "at": "2026-05-18T18:14:09.623597+00:00"
+    },
+    {
+      "event": "runtime_profile_convergence",
+      "payload": {
+        "mode": "lightweight",
+        "ok": true
+      },
+      "at": "2026-05-18T18:14:09.623599+00:00"
+    },
+    {
+      "event": "orchestration_profile_applied",
+      "payload": {
+        "context": "evaluate_runtime_complete",
+        "profile_id": "fc46129cc981a072",
+        "execution_mode": "lightweight_mutation"
+      },
+      "at": "2026-05-18T18:14:09.623666+00:00"
+    },
+    {
+      "event": "completion_rule_applied",
+      "payload": {
+        "rules": {
+          "require_build": false,
+          "require_typecheck": false,
+          "require_runtime_operability": false,
+          "require_mutations": true,
+          "require_patch_evidence": true,
+          "require_patch_mutation": true,
+          "require_reference_validation": true,
+          "require_test_validation": false,
+          "require_analysis_receipt": false,
+          "require_docs_receipt": false,
+          "require_diagnostics_receipt": false,
+          "require_feature_coverage": false
+        },
+        "runtime_complete": true
+      },
+      "at": "2026-05-18T18:14:09.623670+00:00"
+    },
+    {
+      "event": "completion_truth_synced",
+      "payload": {
+        "runtime_complete": true,
+        "evaluation": {
+          "branch_active": true,
+          "graph_evidence_complete": true,
+          "graph_missing": [],
+          "build_evidence_valid": true,
+          "require_build": false,
+          "patches_or_docs_only": true,
+          "implementation_invariant_ok": true,
+          "implementation_invariant_detail": "implement_features not completed",
+          "validation_stages_satisfied": true,
+          "completion_rules": {
+            "require_build": false,
+            "require_typecheck": false,
+            "require_runtime_operability": false,
+            "require_mutations": true,
+            "require_patch_evidence": true,
+            "require_patch_mutation": true,
+            "require_reference_validation": true,
+            "require_test_validation": false,
+            "require_analysis_receipt": false,
+            "require_docs_receipt": false,
+            "require_diagnostics_receipt": false,
+            "require_feature_coverage": false
+          },
+          "runtime_complete": true
+        },
+        "source": "agent.executor.post_finalize"
+      },
+      "at": "2026-05-18T18:14:09.623681+00:00"
+    },
+    {
+      "event": "run_completed",
+      "payload": {
+        "reason": "lightweight mutation finalized (lightweight mutation finalized)",
+        "source": "agent.executor.post_finalize",
+        "evaluation": {
+          "branch_active": true,
+          "graph_evidence_complete": true,
+          "graph_missing": [],
+          "build_evidence_valid": true,
+          "require_build": false,
+          "patches_or_docs_only": true,
+          "implementation_invariant_ok": true,
+          "implementation_invariant_detail": "implement_features not completed",
+          "validation_stages_satisfied": true,
+          "completion_rules": {
+            "require_build": false,
+            "require_typecheck": false,
+            "require_runtime_operability": false,
+            "require_mutations": true,
+            "require_patch_evidence": true,
+            "require_patch_mutation": true,
+            "require_reference_validation": true,
+            "require_test_validation": false,
+            "require_analysis_receipt": false,
+            "require_docs_receipt": false,
+            "require_diagnostics_receipt": false,
+            "require_feature_coverage": false
+          },
+          "runtime_complete": true
+        }
+      },
+      "at": "2026-05-18T18:14:09.623691+00:00"
+    }
+  ],
+  "greenfield_mode": false,
+  "primary_stack": "node",
+  "detected_stacks": [
+    "node"
+  ],
+  "write_scope": [
+    "src/App.tsx",
+    "index.html",
+    "src/main.tsx",
+    "WEB_REQUIREMENT_INPUT.md"
+  ],
+  "build_queue": [],
+  "retry_count": 0,
+  "completed": true
+}
